@@ -312,28 +312,29 @@ footer { text-align: center; font-size: 11px; color: #bbb; margin: 14px 0 6px; }
 .ly-cx { text-align: center; font-size: 11.5px; color: #8a8098; margin-bottom: 6px; }
 
 /* 六爻手机端：卦表改栅格，列对齐、宽窄均衡 */
-@media (max-width: 560px) {
-  .ly-body { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 768px) {
+  .ly-wrap { padding: 8px 2px 20px; }
+  .ly-body { width: fit-content; max-width: 100%; margin: 0 auto; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   /* 六神 | 伏神 | 本卦(六亲+支) | 爻图 | 世应 | 动 | 变卦 */
   .ly-row {
     display: grid;
-    grid-template-columns: 24px 44px 42px 50px 13px 11px minmax(0, 1fr);
+    grid-template-columns: 24px 42px 40px 58px 13px 11px 120px;
     gap: 3px; align-items: center; padding: 3px 0;
   }
   .ly-ls { font-size: 10.5px; white-space: nowrap; }
-  .ly-fu { font-size: 8.5px; line-height: 1.15; color: #8a8098; min-width: 0; max-width: 44px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ly-fu { font-size: 8.5px; line-height: 1.15; color: #8a8098; min-width: 0; max-width: 42px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .ly-body.no-fu .ly-fu { display: block; }
   .ly-ben { display: flex; gap: 2px; align-items: baseline; min-width: 0; }
   .ly-tu { justify-content: flex-start; }
-  .ly-tu .y { width: 46px; height: 9px; }
-  .ly-tu .yy { width: 46px; gap: 6px; }
-  .ly-tu .yy i { width: 20px; height: 9px; }
+  .ly-tu .y { width: 56px; height: 10px; }
+  .ly-tu .yy { width: 56px; gap: 6px; }
+  .ly-tu .yy i { width: 25px; height: 10px; }
   .ly-se { font-size: 11px; }
   .ly-dong { font-size: 11px; }
-  .ly-bian { display: flex; gap: 2px; align-items: center; min-width: 0; padding-left: 18px; }
+  .ly-bian { display: flex; gap: 2px; align-items: center; min-width: 0; padding-left: 20px; }
   .ly-tu2 { gap: 6px; }
-  .ly-tu2 .y { width: 46px; }
-  .ly-tu2 .yy { width: 20px; }
+  .ly-tu2 .y { width: 56px; }
+  .ly-tu2 .yy { width: 25px; }
   .ly-gz { font-size: 13px; }
   .ly-qin { font-size: 12px; }
   /* 卦名行：与数据行共用同一栅格，卦名与六亲左端对齐 */
@@ -345,7 +346,7 @@ footer { text-align: center; font-size: 11px; color: #bbb; margin: 14px 0 6px; }
   .ly-nmrow .ly-ls, .ly-nmrow .ly-fu, .ly-nmrow .ly-tu,
   .ly-nmrow .ly-se, .ly-nmrow .ly-dong { display: none; }
   .ly-nmrow .ly-ben { grid-column: 3 / 7; justify-content: flex-start; min-width: 0; }
-  .ly-nmrow .ly-bian { grid-column: 7 / -1; justify-content: flex-start; min-width: 0; padding-left: 18px; }
+  .ly-nmrow .ly-bian { grid-column: 7 / -1; justify-content: flex-start; min-width: 0; padding-left: 20px; }
   .ly-gname { font-size: 14px; letter-spacing: 0; }
   .ly-ghint { font-size: 10px; margin-left: 3px; padding: 0 4px; }
   .ly-hd { gap: 5px; }
@@ -385,20 +386,6 @@ footer { text-align: center; font-size: 11px; color: #bbb; margin: 14px 0 6px; }
   padding: 0 4px; margin-left: 5px; font-family: -apple-system, "PingFang SC", sans-serif; font-weight: 400; }
 .ly-text .tt-x { font-size: 13.5px; color: #444; line-height: 1.75; margin-top: 2px;
   font-family: "KaiEmbed", "Kaiti SC", "Kaiti", serif; }
-@media (max-width: 768px) {
-  .ly-wrap { padding: 8px 2px 20px; }
-  .ly-ls { flex: 0 0 28px; font-size: 11px; }
-  .ly-fu { flex: 0 0 58px; font-size: 10.5px; }
-  .ly-qin { font-size: 11.5px; }
-  .ly-gz { font-size: 12px; }
-  .ly-tu { flex: 0 0 34px; }
-  .ly-tu .y { width: 30px; }
-  .ly-tu .yy { width: 22px; }
-  .ly-tu .yy i { width: 11px; }
-  .ly-se { flex: 0 0 18px; font-size: 11px; }
-  .ly-tu2 .y { width: 30px; }
-  .ly-tu2 .yy { width: 11px; }
-}
 footer .mark { color: #c9a; font-weight: 600; letter-spacing: 0.5px; }
 /* ===== 风水 · 玄空 ===== */
 .fs-wrap { max-width: 950px; margin: 0 auto; padding: 8px 4px 24px; }
@@ -589,8 +576,11 @@ footer .mark { color: #c9a; font-weight: 600; letter-spacing: 0.5px; }
 .bz-row > span { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .bz-row > span[hidden] { display: none; }
 .bz-in select, .bz-in .bz-dt, .bz-in .bz-name, .bz-in .bz-save, .bz-in .bz-shot, .bz-in .bz-cb { min-height: 34px; box-sizing: border-box; }
+.bz-gzv { font-size: 12px; color: #8a8098; letter-spacing: .5px; font-family: "KaiEmbed", "Kaiti SC", "Kaiti", serif; }
 .bz-in .bz-cb { display: inline-flex; align-items: center; gap: 5px; padding: 0 2px; }
-#bzGzIn select { font-family: "KaiEmbed", "Kaiti SC", "Kaiti", serif; font-size: 15px; padding: 6px 4px; }
+#bzGzIn { display: flex; gap: 10px; align-items: flex-start; }
+.bz-gzcol { display: flex; flex-direction: column; gap: 4px; }
+#bzGzIn select { font-family: "KaiEmbed", "Kaiti SC", "Kaiti", serif; font-size: 15px; padding: 4px 2px; width: 50px; min-width: 0; text-align: center; }
 .bz-name { width: 148px; font-size: 13px; padding: 7px 9px; border: 1px solid #ddd; border-radius: 8px; background: #fff; }
 .bz-name:focus { outline: none; border-color: #b9a6d4; }
 .bz-save { font-size: 13px; padding: 7px 15px; border: 1px solid #7b5ea7; border-radius: 8px;
@@ -707,6 +697,7 @@ footer .mark { color: #c9a; font-weight: 600; letter-spacing: 0.5px; }
   font-family: "KaiEmbed", "Kaiti SC", "Kaiti", serif; }
 .bz-c .ss { font-size: 10px; }
 .bz-c .yr { font-size: 10px; color: #beb6c9; }
+#tab-bazi.bzgz .bz-c .yr { display: none; }
 .bz-c .csha { font-size: 9.5px; line-height: 1.55; color: #2e7d32; margin-top: 3px;
   padding-top: 3px; border-top: 1px dashed #d8e8d8; }
 .bz-c .csha span { display: block; white-space: nowrap; }
@@ -847,6 +838,26 @@ body.bzshot #shotBar { display: block !important; }
   .fs-cell .fs-y { font-size: 13px; }
   .fs-chart { max-width: 100%; }
 }
+/* 八字输入区：手机端照大六壬的紧凑排版 */
+@media (max-width: 768px) {
+  .bz-in { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 14px; }
+  .bz-row { display: contents; }
+  #bzTimeIn { display: contents; }
+  #bzTimeIn[hidden] { display: none; }
+  #bzLoc { display: flex; gap: 6px; flex: 0 0 auto; }
+  #bzLoc[hidden] { display: none; }
+  #bzGzIn { display: flex; gap: 8px; align-items: flex-start; }
+  .bz-gzcol { display: flex; flex-direction: column; gap: 4px; }
+  #bzGzIn select { width: 48px; min-width: 0; padding: 4px 2px; font-size: 15px; text-align: center; }
+  #bzGzIn[hidden] { display: none; }
+  .bz-in select { flex: 0 0 auto; width: auto; }
+  .bz-in .bz-cb { flex: 0 0 auto; }
+  #bzDT { flex: 1 1 148px; min-width: 0; width: auto; }
+  .bz-name { flex: 1 1 104px; min-width: 0; width: auto; }
+  #bzSaveBtn, #bzShot { flex: 0 0 auto; }
+  #bzLoc select { flex: 0 0 auto; min-width: 80px; padding-left: 5px; padding-right: 2px; font-size: 12.5px; }
+}
+
 </style>
 </head>
 <body>
@@ -963,18 +974,18 @@ body.bzshot #shotBar { display: block !important; }
           <input type="datetime-local" id="bzDT" class="bz-dt">
           <label class="bz-cb"><input type="checkbox" id="bzJishi"><span>吉时</span></label>
           <label class="bz-cb"><input type="checkbox" id="bzTst"><span>真太阳时</span></label>
-          <span id="bzLoc" hidden><select id="bzProv"></select><select id="bzCity"></select></span>
+          <span id="bzLoc"><select id="bzProv"></select><select id="bzCity"></select></span>
         </span>
         <span id="bzGzIn" hidden>
-          <select id="bzGzN" title="年柱"></select>
-          <select id="bzGzY" title="月柱"></select>
-          <select id="bzGzR" title="日柱"></select>
-          <select id="bzGzS" title="时柱"></select>
+          <span class="bz-gzcol"><select id="bzGzNg" title="年干"></select><select id="bzGzNz" title="年支"></select></span>
+          <span class="bz-gzcol"><select id="bzGzYg" title="月干（选月支即按五虎遁自动，可再改）"></select><select id="bzGzYz" title="月支（选定即排月干）"></select></span>
+          <span class="bz-gzcol"><select id="bzGzRg" title="日干"></select><select id="bzGzRz" title="日支"></select></span>
+          <span class="bz-gzcol"><select id="bzGzSg" title="时干（选时支即按五鼠遁自动，可再改）"></select><select id="bzGzSz" title="时支（选定即排时干）"></select></span>
         </span>
       </span>
       <span class="bz-row">
         <select id="bzSex"><option value="1">男</option><option value="0">女</option></select>
-        <input id="bzName" class="bz-name" type="text" placeholder="姓名／批语（可空）" maxlength="30" autocomplete="off">
+        <input id="bzName" class="bz-name" type="text" placeholder="姓名" maxlength="30" autocomplete="off">
         <button id="bzSaveBtn" type="button" class="bz-save">存</button>
         <button id="bzShot" type="button" class="bz-shot" title="隐藏输入区，干净截图">截图</button>
       </span>
@@ -1045,7 +1056,7 @@ body.bzshot #shotBar { display: block !important; }
   </div>
 </div>
 <div id="shotBar"><button id="exitShot">退出截图</button></div>
-<footer>标准：易术源流库 · 毕法赋 / 神煞 / 课经<br><span class="mark">罗锦宇 · 私人自用 · 谢绝外传</span></footer>
+<footer>标准：易术源流库 · 毕法赋 / 神煞 / 课经 <span id="verTag" style="opacity:.55">v403</span><br><span class="mark">罗锦宇 · 私人自用 · 谢绝外传</span></footer>
 
 
 <script>
@@ -12245,6 +12256,67 @@ const BZ_GAN = '甲乙丙丁戊己庚辛壬癸';
 const BZ_GZ60 = [];
 for (let i = 0; i < 60; i++) BZ_GZ60.push(BZ_GAN[i % 10] + '子丑寅卯辰巳午未申酉戌亥'[i % 12]);
 const BZ_NAYIN = ['海中金', '炉中火', '大林木', '路旁土', '剑锋金', '山头火', '涧下水', '城头土', '白蜡金', '杨柳木', '泉中水', '屋上土', '霹雳火', '松柏木', '长流水', '沙中金', '山下火', '平地木', '壁上土', '金箔金', '覆灯火', '天河水', '大驿土', '钗钏金', '桑柘木', '大溪水', '沙中土', '天上火', '石榴木', '大海水'];
+const BZ_GAN10 = '甲乙丙丁戊己庚辛壬癸';
+const BZ_ZHI12 = '子丑寅卯辰巳午未申酉戌亥';
+// 五虎遁：由年干定寅月之干
+function bzYueGan(yg, mz) {
+  const yi = BZ_GAN10.indexOf(yg), zi = BZ_ZHI12.indexOf(mz);
+  if (yi < 0 || zi < 0) return '';
+  const base = [2, 4, 6, 8, 0][yi % 5];
+  return BZ_GAN10[(base + ((zi - 2 + 12) % 12)) % 10];
+}
+// 五鼠遁：由日干定子时之干
+function bzShiGan(dg, sz) {
+  const di = BZ_GAN10.indexOf(dg), zi = BZ_ZHI12.indexOf(sz);
+  if (di < 0 || zi < 0) return '';
+  const base = [0, 2, 4, 6, 8][di % 5];
+  return BZ_GAN10[(base + zi) % 10];
+}
+// 读取干支排盘四柱（月/时只用支，干自动排）
+function bzGzRead() {
+  const v = id => document.getElementById(id).value;
+  return {
+    y: v("bzGzNg") + v("bzGzNz"),
+    m: v("bzGzYg") + v("bzGzYz"),
+    d: v("bzGzRg") + v("bzGzRz"),
+    t: v("bzGzSg") + v("bzGzSz")
+  };
+}
+// 干支排盘：合成一个 yun（按虚岁 1 起运，一年一「岁」，仅用于驱动大运流年渲染）
+function bzGzYun(P, male) {
+  const fwd = (!!BZ_YANG[P.y.g]) === !!male;
+  const stepGZ = (g, z, k) => {
+    const gi = BZ_GAN10.indexOf(g), zi = BZ_ZHI12.indexOf(z);
+    if (gi < 0 || zi < 0) return "";
+    return BZ_GAN10[((gi + k) % 10 + 10) % 10] + BZ_ZHI12[((zi + k) % 12 + 12) % 12];
+  };
+  const lnAt = (v) => ({
+    getYear: () => v,
+    getGanZhi: () => stepGZ(P.y.g, P.y.z, v - 1)
+  });
+  const dyAt = (i) => {
+    if (i === 0) {
+      return { getGanZhi: () => "", getStartYear: () => 0, getEndYear: () => 0,
+               getLiuNian: () => [], getXiaoYun: () => [] };
+    }
+    const gz = stepGZ(P.m.g, P.m.z, fwd ? i : -i);
+    const st = (i - 1) * 10 + 1, en = i * 10;
+    return {
+      getGanZhi: () => gz,
+      getStartYear: () => st,
+      getEndYear: () => en,
+      getStartAge: () => st,
+      getEndAge: () => en,
+      getLiuNian: () => { const a = []; for (let j = 0; j < 10; j++) a.push(lnAt(st + j)); return a; },
+      getXiaoYun: () => []
+    };
+  };
+  return {
+    isForward: () => fwd,
+    getStartSolar: () => ({ toYmd: () => "干支排盘", getYear: () => 1 }),
+    getDaYun: (cnt) => { const a = [dyAt(0)]; for (let i = 1; i < (cnt || 11); i++) a.push(dyAt(i)); return a; }
+  };
+}
 function bzNy(gz) { const i = BZ_GZ60.indexOf(gz); return i < 0 ? '' : BZ_NAYIN[Math.floor(i / 2)]; }
 const BZ_ZHI_WX = { 子:'水', 丑:'土', 寅:'木', 卯:'木', 辰:'土', 巳:'火', 午:'火', 未:'土', 申:'金', 酉:'金', 戌:'土', 亥:'水' };
 const BZ_YANG = { 甲:1, 丙:1, 戊:1, 庚:1, 壬:1 };
@@ -12280,12 +12352,13 @@ function bzCalc() {
   const gender = +document.getElementById('bzSex').value;
   const mode = document.getElementById('bzMode').value;
   if (mode === 'gz') {
-    const arr = ['bzGzN', 'bzGzY', 'bzGzR', 'bzGzS'].map(id => document.getElementById(id).value);
-    if (arr.some(x => !x)) return null;
+    const rd = bzGzRead();
+    const arr = [rd.y, rd.m, rd.d, rd.t];
+    if (arr.some(x => !x || x.length < 2 || x.indexOf("undefined") >= 0)) return null;
     const mk = gz => ({ g: gz.charAt(0), z: gz.charAt(1) });
     const P = { y: mk(arr[0]), m: mk(arr[1]), d: mk(arr[2]), t: mk(arr[3]) };
     P.ny = ['y', 'm', 'd', 't'].map(k => bzNy(P[k].g + P[k].z));
-    return { P, gender, isGz: true, yun: null };
+    return { P, gender, isGz: true, yun: bzGzYun(P, gender) };
   }
   const dtStr = document.getElementById('bzDT').value;
   if (!dtStr) return null;
@@ -12689,7 +12762,6 @@ function bzRecApply(inp) {
   document.getElementById('bzSex').value = inp.sex || '1';
   document.getElementById('bzJishi').checked = !!inp.jishi;
   document.getElementById('bzTst').checked = !!inp.tst;
-  document.getElementById('bzLoc').hidden = !inp.tst;
   if (inp.gz) ['bzGzN', 'bzGzY', 'bzGzR', 'bzGzS'].forEach((id, i) => {
     if (inp.gz[i]) document.getElementById(id).value = inp.gz[i];
   });
@@ -13254,6 +13326,7 @@ function bzRender() {
   const D = document.getElementById('bzDayun');
   const L = document.getElementById('bzLiunian');
   const r = bzCalc();
+  document.getElementById('tab-bazi').classList.toggle('bzgz', !!(r && r.isGz));
   if (!r) { P.innerHTML = ''; S.innerHTML = ''; D.innerHTML = ''; L.innerHTML = ''; var _ss0=document.getElementById('bzShishen'); if(_ss0) _ss0.innerHTML=''; var _ys0=document.getElementById('bzYongshen'); if(_ys0) _ys0.innerHTML=''; return; }
   if (r.err) {
     P.innerHTML = '<div class="bz-qi" style="color:#c0392b">' + r.err + '</div>';
@@ -13422,8 +13495,8 @@ function bzRender() {
   }
   const fn1 = document.getElementById('bzFootNote');
   if (fn1) fn1.hidden = false;
-  const birthYear = r.solar.getYear();
-  const xu = y => y - birthYear + 1;   // 虚岁 = 公历年 - 出生年 + 1
+  const birthYear = r.isGz ? 0 : r.solar.getYear();
+  const xu = r.isGz ? (y => y) : (y => y - birthYear + 1);   // 虚岁 = 公历年 - 出生年 + 1
   const jyYm = yun.getStartSolar().toYmd().slice(0, 7);
   const jyYear = yun.getStartSolar().getYear();
 
@@ -13439,7 +13512,7 @@ function bzRender() {
   const xys = (xyFirst && !xyFirst.getGanZhi()) ? xyFirst.getXiaoYun() : [];
 
   // 每块大运牌子的拱夹标签（常驻）
-  let dh = '<div class="bz-rowh">大运<small>虚岁　点击切换；选「小运」则在下方列出小运</small></div><div class="bz-scroll"><div class="bz-cells">';
+  let dh = '<div class="bz-rowh">大运<small>虚岁　点击切换' + (r.isGz ? '（干支排盘：自虚岁 1 起示意排布）' : '；选「小运」则在下方列出小运') + '</small></div><div class="bz-scroll"><div class="bz-cells">';
   if (xys.length) {
     dh += '<div class="bz-c bz-cxy' + (BZ_XY ? ' on' : '') + '" data-xy="1">' +
       '<div class="age">' + xu(xys[0].getYear()) + '–' + xu(xys[xys.length - 1].getYear()) + '虚岁</div>' +
@@ -13645,23 +13718,54 @@ document.body.classList.add('lypick');
 lyBtnOn('lyReset');
 
 // 干支排盘：填充 60 甲子下拉
-['bzGzN', 'bzGzY', 'bzGzR', 'bzGzS'].forEach(id => {
+["bzGzNg", "bzGzYg", "bzGzRg", "bzGzSg"].forEach(id => {
   const el = document.getElementById(id);
-  if (el) el.innerHTML = BZ_GZ60.map(g => '<option value="' + g + '">' + g + '</option>').join('');
+  if (el) el.innerHTML = BZ_GAN10.split("").map(g => '<option value="' + g + '">' + g + '</option>').join("");
+});
+["bzGzNz", "bzGzYz", "bzGzRz", "bzGzSz"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.innerHTML = BZ_ZHI12.split("").map(z => '<option value="' + z + '">' + z + '</option>').join("");
 });
 let BZ_LAST_P = null;
 document.getElementById('bzMode').addEventListener('change', () => {
   const gz = document.getElementById('bzMode').value === 'gz';
   document.getElementById('bzTimeIn').hidden = gz;
   document.getElementById('bzGzIn').hidden = !gz;
-  if (gz && BZ_LAST_P) {
-    const ids = ['bzGzN', 'bzGzY', 'bzGzR', 'bzGzS'], ks = ['y', 'm', 'd', 't'];
-    ks.forEach((k, i) => { document.getElementById(ids[i]).value = BZ_LAST_P[k].g + BZ_LAST_P[k].z; });
-  }
+    if (gz && BZ_LAST_P) {
+      document.getElementById("bzGzNg").value = BZ_LAST_P.y.g;
+      document.getElementById("bzGzNz").value = BZ_LAST_P.y.z;
+      document.getElementById("bzGzYg").value = BZ_LAST_P.m.g;
+      document.getElementById("bzGzYz").value = BZ_LAST_P.m.z;
+      document.getElementById("bzGzRg").value = BZ_LAST_P.d.g;
+      document.getElementById("bzGzRz").value = BZ_LAST_P.d.z;
+      document.getElementById("bzGzSg").value = BZ_LAST_P.t.g;
+      document.getElementById("bzGzSz").value = BZ_LAST_P.t.z;
+    }
   BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender();
 });
-['bzGzN', 'bzGzY', 'bzGzR', 'bzGzS'].forEach(id => {
-  document.getElementById(id).addEventListener('change', () => { BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender(); });
+function bzGzAutoMonth() {
+  const yg = document.getElementById("bzGzNg").value;
+  const yz = document.getElementById("bzGzYz");
+  const mg = bzYueGan(yg, yz.value);
+  if (mg) document.getElementById("bzGzYg").value = mg;
+}
+function bzGzAutoHour() {
+  const dg = document.getElementById("bzGzRg").value;
+  const sz = document.getElementById("bzGzSz");
+  const tg = bzShiGan(dg, sz.value);
+  if (tg) document.getElementById("bzGzSg").value = tg;
+}
+function bzGzRerender() {
+  BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender();
+}
+["bzGzNg", "bzGzYz"].forEach(id => {
+  document.getElementById(id).addEventListener("change", () => { bzGzAutoMonth(); bzGzRerender(); });
+});
+["bzGzRg", "bzGzSz"].forEach(id => {
+  document.getElementById(id).addEventListener("change", () => { bzGzAutoHour(); bzGzRerender(); });
+});
+["bzGzNz", "bzGzRz", "bzGzYg", "bzGzSg"].forEach(id => {
+  document.getElementById(id).addEventListener("change", bzGzRerender);
 });
 
 document.getElementById('bzCal').addEventListener('change', () => {
@@ -13674,7 +13778,6 @@ document.getElementById('bzDT').addEventListener('input', () => { BZ_DYI = -1; B
 document.getElementById('bzSex').addEventListener('change', () => { BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender(); });
 document.getElementById('bzJishi').addEventListener('change', () => { BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender(); });
 document.getElementById('bzTst').addEventListener('change', () => {
-  document.getElementById('bzLoc').hidden = !document.getElementById('bzTst').checked;
   BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender();
 });
 document.getElementById('bzProv').addEventListener('change', () => { BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender(); });
