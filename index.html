@@ -311,26 +311,43 @@ footer { text-align: center; font-size: 11px; color: #bbb; margin: 14px 0 6px; }
 .ly-none { color: #d5cfe0; font-size: 12px; }
 .ly-cx { text-align: center; font-size: 11.5px; color: #8a8098; margin-bottom: 6px; }
 
-/* 六爻手机端：卦表压缩，避免左右挤压 */
+/* 六爻手机端：卦表改栅格，列对齐、宽窄均衡 */
 @media (max-width: 560px) {
   .ly-body { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .ly-row { gap: 4px; }
-  .ly-ls { flex: 0 0 26px; font-size: 11.5px; }
-  .ly-fu { flex: 0 0 48px; font-size: 10.5px; line-height: 1.25; }
-  .ly-tu { flex: 0 0 38px; }
-  .ly-tu .y { width: 34px; height: 8px; }
-  .ly-tu .yy { width: 34px; gap: 6px; }
-  .ly-tu .yy i { width: 14px; height: 8px; }
-  .ly-se { flex: 0 0 16px; font-size: 11.5px; }
-  .ly-dong { flex: 0 0 12px; font-size: 11.5px; }
-  .ly-bian { flex: 1 1 auto; min-width: 0; gap: 3px; }
+  /* 六神 | 伏神 | 本卦(六亲+支) | 爻图 | 世应 | 动 | 变卦 */
+  .ly-row {
+    display: grid;
+    grid-template-columns: 24px 44px 42px 50px 13px 11px minmax(0, 1fr);
+    gap: 3px; align-items: center; padding: 3px 0;
+  }
+  .ly-ls { font-size: 10.5px; white-space: nowrap; }
+  .ly-fu { font-size: 8.5px; line-height: 1.15; color: #8a8098; min-width: 0; max-width: 44px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ly-body.no-fu .ly-fu { display: block; }
+  .ly-ben { display: flex; gap: 2px; align-items: baseline; min-width: 0; }
+  .ly-tu { justify-content: flex-start; }
+  .ly-tu .y { width: 46px; height: 9px; }
+  .ly-tu .yy { width: 46px; gap: 6px; }
+  .ly-tu .yy i { width: 20px; height: 9px; }
+  .ly-se { font-size: 11px; }
+  .ly-dong { font-size: 11px; }
+  .ly-bian { display: flex; gap: 2px; align-items: center; min-width: 0; padding-left: 18px; }
   .ly-tu2 { gap: 6px; }
-  .ly-tu2 .y { width: 34px; height: 8px; }
-  .ly-tu2 .yy { width: 14px; height: 8px; }
+  .ly-tu2 .y { width: 46px; }
+  .ly-tu2 .yy { width: 20px; }
   .ly-gz { font-size: 13px; }
   .ly-qin { font-size: 12px; }
+  /* 卦名行：与数据行共用同一栅格，卦名与六亲左端对齐 */
+  .ly-nmrow {
+    display: grid;
+    grid-template-columns: 24px 44px 42px 50px 13px 11px minmax(0, 1fr);
+    gap: 3px; align-items: center;
+  }
+  .ly-nmrow .ly-ls, .ly-nmrow .ly-fu, .ly-nmrow .ly-tu,
+  .ly-nmrow .ly-se, .ly-nmrow .ly-dong { display: none; }
+  .ly-nmrow .ly-ben { grid-column: 3 / 7; justify-content: flex-start; min-width: 0; }
+  .ly-nmrow .ly-bian { grid-column: 7 / -1; justify-content: flex-start; min-width: 0; padding-left: 18px; }
   .ly-gname { font-size: 14px; letter-spacing: 0; }
-  .ly-ghint { font-size: 10.5px; margin-left: 3px; padding: 0 4px; }
+  .ly-ghint { font-size: 10px; margin-left: 3px; padding: 0 4px; }
   .ly-hd { gap: 5px; }
   .ly-hd .fig .fl .y { width: 38px; }
   .ly-hd .fig .fl .yy { width: 16px; }
