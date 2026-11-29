@@ -310,6 +310,33 @@ footer { text-align: center; font-size: 11px; color: #bbb; margin: 14px 0 6px; }
 .ly-mark { font-size: 10px; color: #c0392b; margin-left: 2px; }
 .ly-none { color: #d5cfe0; font-size: 12px; }
 .ly-cx { text-align: center; font-size: 11.5px; color: #8a8098; margin-bottom: 6px; }
+
+/* 六爻手机端：卦表压缩，避免左右挤压 */
+@media (max-width: 560px) {
+  .ly-body { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ly-row { gap: 4px; }
+  .ly-ls { flex: 0 0 26px; font-size: 11.5px; }
+  .ly-fu { flex: 0 0 48px; font-size: 10.5px; line-height: 1.25; }
+  .ly-tu { flex: 0 0 38px; }
+  .ly-tu .y { width: 34px; height: 8px; }
+  .ly-tu .yy { width: 34px; gap: 6px; }
+  .ly-tu .yy i { width: 14px; height: 8px; }
+  .ly-se { flex: 0 0 16px; font-size: 11.5px; }
+  .ly-dong { flex: 0 0 12px; font-size: 11.5px; }
+  .ly-bian { flex: 1 1 auto; min-width: 0; gap: 3px; }
+  .ly-tu2 { gap: 6px; }
+  .ly-tu2 .y { width: 34px; height: 8px; }
+  .ly-tu2 .yy { width: 14px; height: 8px; }
+  .ly-gz { font-size: 13px; }
+  .ly-qin { font-size: 12px; }
+  .ly-gname { font-size: 14px; letter-spacing: 0; }
+  .ly-ghint { font-size: 10.5px; margin-left: 3px; padding: 0 4px; }
+  .ly-hd { gap: 5px; }
+  .ly-hd .fig .fl .y { width: 38px; }
+  .ly-hd .fig .fl .yy { width: 16px; }
+  .ly-hd .fig .fl.s::after { right: -14px; }
+  .ly-cx { font-size: 11px; }
+}
 /* 易经原文（可折叠双栏） */
 .ly-full { max-width: 560px; margin: 14px auto 0; }
 .ly-full .ly-fullrow { text-align: center; margin-top: 14px; }
@@ -540,9 +567,12 @@ footer .mark { color: #c9a; font-weight: 600; letter-spacing: 0.5px; }
 .fs-plnote { font-size: 12px; color: #888; text-align: center; margin-top: 10px; line-height: 1.85; }
 /* ===== 八字 ===== */
 .bz-wrap { max-width: 780px; margin: 0 auto; padding: 10px 4px 26px; }
-.bz-in { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 14px; }
-.bz-in > span { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-.bz-in > span[hidden] { display: none; }
+.bz-in { display: flex; flex-direction: column; gap: 11px; margin-bottom: 18px; }
+.bz-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.bz-row > span { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.bz-row > span[hidden] { display: none; }
+.bz-in select, .bz-in .bz-dt, .bz-in .bz-name, .bz-in .bz-save, .bz-in .bz-shot, .bz-in .bz-cb { min-height: 34px; box-sizing: border-box; }
+.bz-in .bz-cb { display: inline-flex; align-items: center; gap: 5px; padding: 0 2px; }
 #bzGzIn select { font-family: "KaiEmbed", "Kaiti SC", "Kaiti", serif; font-size: 15px; padding: 6px 4px; }
 .bz-name { width: 148px; font-size: 13px; padding: 7px 9px; border: 1px solid #ddd; border-radius: 8px; background: #fff; }
 .bz-name:focus { outline: none; border-color: #b9a6d4; }
@@ -593,6 +623,15 @@ footer .mark { color: #c9a; font-weight: 600; letter-spacing: 0.5px; }
 .bz-th .ty.on { background: #eef7ee; color: #2e7d32; box-shadow: inset 0 0 0 1px #cfe6cf; }
 .bz-th .ty.off { background: #f7f5fa; color: #c6bfd2; box-shadow: inset 0 0 0 1px #f0edf4; }
 .bz-ry { margin-top: 18px; padding-top: 12px; border-top: 1px dashed #ece6f3; }
+/* 调候／日元：移至流年之下，横排 */
+.bz-ys { display: flex; gap: 28px; align-items: flex-start; margin: 14px 0 2px; }
+.bz-ys .bz-th { padding-top: 0; flex: 0 0 auto; }
+.bz-ys .bz-ry { margin-top: 0; padding-top: 0; border-top: none; }
+.bz-ys .bz-th .t { margin-bottom: 6px; }
+@media (max-width: 900px) {
+  .bz-ys { flex-direction: column; gap: 10px; }
+  .bz-ys .bz-ry { margin-top: 0; padding-top: 0; border-top: none; }
+}
 @media (max-width: 900px) {
   .bz-main { flex-direction: column; gap: 14px; }
   .bz-left { flex: 0 0 auto; width: 100%; }
@@ -627,10 +666,10 @@ footer .mark { color: #c9a; font-weight: 600; letter-spacing: 0.5px; }
 .bz-rowh { font-size: 13px; font-weight: 700; color: #7b5ea7; margin: 12px 0 6px; }
 .bz-rowh small { font-weight: 400; color: #aaa; font-size: 11px; margin-left: 6px; }
 .bz-cells { display: flex; gap: 4px; padding-bottom: 4px; }
-.bz-c { flex: 1 1 auto; min-width: 54px; border: 1px solid #ebe4f3; border-radius: 9px;
-  padding: 6px 2px; text-align: center; background: #fff; cursor: pointer; position: relative; }
+.bz-c { flex: 1 1 auto; min-width: 46px; border: 1px solid #ebe4f3; border-radius: 9px;
+  padding: 6px 1px; text-align: center; background: #fff; cursor: pointer; position: relative; }
 .bz-cells { padding-top: 17px; padding-bottom: 6px; }
-.bz-cv { flex: 1 1 auto; min-width: 54px; display: flex; flex-direction: column; align-items: stretch; }
+.bz-cv { flex: 1 1 auto; min-width: 46px; display: flex; flex-direction: column; align-items: stretch; }
 .bz-cv > .bz-c { width: 100%; box-sizing: border-box; }
 .bz-cv .cgj { text-align: center; margin-top: 3px; font-size: 9.5px; line-height: 1.35; color: #c0392b;
   font-weight: 700; white-space: nowrap; overflow: hidden;
@@ -737,9 +776,42 @@ body.bzshot #shotBar { display: block !important; }
 @media (max-width: 768px) {
   .bz-wrap { padding: 8px 2px 20px; }
   .bz-dt { width: 158px; font-size: 13px; }
+  .bz-name { flex: 1 1 110px; width: auto; min-width: 0; }
+  .bz-dt { flex: 1 1 150px; width: auto; min-width: 0; }
+  .bz-in { gap: 9px; margin-bottom: 14px; }
+  .bz-row { gap: 8px; }
+  .bz-row > span { gap: 8px; }
   .bz-tb td.gz { font-size: 21px; }
   .bz-tb td.lbl { width: 38px; font-size: 10px; }
   .bz-c { min-width: 50px; }
+  /* 手机：大运／流年 —— 全量展示、紧凑（无横向滑动） */
+  .bz-scroll { overflow-x: hidden; overscroll-behavior-x: contain; touch-action: pan-x; }
+  .bz-cells { flex-wrap: nowrap; gap: 2px; padding-top: 10px; padding-bottom: 1px; }
+  .bz-c, .bz-cv { flex: 1 1 0; min-width: 0 !important; }
+  .bz-c { padding: 2px 0; border-radius: 6px; }
+  .bz-c .gr { gap: 1px; line-height: 1.08; }
+  .bz-c .ch { font-size: 13px; }
+  .bz-c .ss { font-size: 7.5px; }
+  .bz-c .age { font-size: 8px; line-height: 1.08; }
+  .bz-c .yr { font-size: 8px; line-height: 1.1; }
+  .bz-c .ysts { top: -10px; font-size: 7px; padding: 0 2px; }
+  .bz-c .csha { font-size: 7px; line-height: 1.08; margin-top: 1px; }
+  .bz-c .csha span { white-space: normal; word-break: break-all; }
+  .bz-c .cxy-note { font-size: 7px; }
+  .bz-cv .cgj { font-size: 7px; line-height: 1.05; margin-top: 1px; white-space: normal; word-break: break-all; }
+  .bz-cv .cgj + .cgj { margin-top: 0; }
+  .bz-cv .cgj .s, .bz-cv .cgj .sh { font-size: 6.5px; line-height: 1.05; }
+  .bz-rowh { margin: 6px 0 2px; font-size: 12px; }
+  .bz-rowh small { font-size: 10px; }
+  .bz-dy, .bz-ln { margin-bottom: 2px; }
+  /* 手机：整页纵向收紧 */
+  .bz-ss2 { margin-top: 10px; }
+  .bz-ss2 .t { margin-bottom: 5px; }
+  .bz-ss2 .row { padding: 5px 9px; margin-bottom: 4px; line-height: 1.7; }
+  #bzHuajie { margin-top: 18px; }
+  .bz-ys { margin: 10px 0 0; gap: 8px; }
+  .bz-rec { margin-top: 12px; padding-top: 10px; }
+  .bz-sha { margin-top: 6px; }
   .bz-c .gz { font-size: 17px; }
 }
 @media (max-width: 900px) {
@@ -866,39 +938,42 @@ body.bzshot #shotBar { display: block !important; }
 <div id="tab-bazi" hidden>
   <div class="bz-wrap">
     <div class="bz-in">
-      <select id="bzMode"><option value="time">时间排盘</option><option value="gz">干支排盘</option></select>
-      <span id="bzTimeIn">
-        <select id="bzCal"><option value="solar">阳历</option><option value="lunar">阴历</option></select>
-        <label class="bz-leap" hidden><input type="checkbox" id="bzLeap"><span>闰</span></label>
-        <input type="datetime-local" id="bzDT" class="bz-dt">
-        <label class="bz-cb"><input type="checkbox" id="bzJishi"><span>吉时</span></label>
-        <label class="bz-cb"><input type="checkbox" id="bzTst"><span>真太阳时</span></label>
-        <span id="bzLoc" hidden><select id="bzProv"></select><select id="bzCity"></select></span>
+      <span class="bz-row">
+        <select id="bzMode"><option value="time">时间排盘</option><option value="gz">干支排盘</option></select>
+        <span id="bzTimeIn">
+          <select id="bzCal"><option value="solar">阳历</option><option value="lunar">阴历</option></select>
+          <label class="bz-leap" hidden><input type="checkbox" id="bzLeap"><span>闰</span></label>
+          <input type="datetime-local" id="bzDT" class="bz-dt">
+          <label class="bz-cb"><input type="checkbox" id="bzJishi"><span>吉时</span></label>
+          <label class="bz-cb"><input type="checkbox" id="bzTst"><span>真太阳时</span></label>
+          <span id="bzLoc" hidden><select id="bzProv"></select><select id="bzCity"></select></span>
+        </span>
+        <span id="bzGzIn" hidden>
+          <select id="bzGzN" title="年柱"></select>
+          <select id="bzGzY" title="月柱"></select>
+          <select id="bzGzR" title="日柱"></select>
+          <select id="bzGzS" title="时柱"></select>
+        </span>
       </span>
-      <span id="bzGzIn" hidden>
-        <select id="bzGzN" title="年柱"></select>
-        <select id="bzGzY" title="月柱"></select>
-        <select id="bzGzR" title="日柱"></select>
-        <select id="bzGzS" title="时柱"></select>
+      <span class="bz-row">
+        <select id="bzSex"><option value="1">男</option><option value="0">女</option></select>
+        <input id="bzName" class="bz-name" type="text" placeholder="姓名／批语（可空）" maxlength="30" autocomplete="off">
+        <button id="bzSaveBtn" type="button" class="bz-save">存</button>
+        <button id="bzShot" type="button" class="bz-shot" title="隐藏输入区，干净截图">截图</button>
       </span>
-      <select id="bzSex"><option value="1">男</option><option value="0">女</option></select>
-      <input id="bzName" class="bz-name" type="text" placeholder="姓名／批语（可空）" maxlength="30" autocomplete="off">
-      <button id="bzSaveBtn" type="button" class="bz-save">存</button>
-      <button id="bzShot" type="button" class="bz-shot" title="隐藏输入区，干净截图">截图</button>
     </div>
     <div class="bz-main">
       <div class="bz-left">
         <div id="bzPillars"></div>
         <div id="bzShensha" class="bz-sha"></div>
       </div>
-      <div class="bz-right">
-        <div id="bzTiaohou" class="bz-th"></div>
-        <div id="bzRiyuan" class="bz-th bz-ry"></div>
-        <div id="bzNayin" class="bz-ny"></div>
-      </div>
     </div>
     <div id="bzDayun" class="bz-dy"></div>
     <div id="bzLiunian" class="bz-ln"></div>
+    <div class="bz-ys">
+      <div id="bzTiaohou" class="bz-th"></div>
+      <div id="bzRiyuan" class="bz-th bz-ry"></div>
+    </div>
     <div id="bzHehui" class="bz-ss2"></div>
     <div id="bzShishen" class="bz-ss2"></div>
     <div id="bzHuajie" class="bz-ss2"></div>
@@ -12176,11 +12251,13 @@ function bzSS(day, gan) {
   return same ? '偏印' : '正印';
 }
 function bzZhiSS(day, zhi) { const h = BZ_HIDE[zhi]; return h ? bzSS(day, h[0]) : ''; }
+const BZ_SS_SHORT = { 正印:'印', 偏印:'枭', 正财:'财', 偏财:'才', 正官:'官', 七杀:'杀', 食神:'食', 伤官:'伤', 比肩:'比', 劫财:'劫' };
+function bzSSs(n) { return BZ_SS_SHORT[n] || n; }
 function bzC(c) { return 'color:' + (BZ_COLOR[BZ_WX[c]] || '#555'); }
 function bzCZ(z) { return 'color:' + (BZ_COLOR[BZ_ZHI_WX[z]] || '#555'); }
 function bzSSC(ss) { return 'color:#8a8098'; }
 
-let BZ_DYI = -1, BZ_XY = false, BZ_LNY = -1;
+let BZ_DYI = -1, BZ_XY = false, BZ_LNY = -1, BZ_XYN = -1;
 
 function bzCalc() {
   const gender = +document.getElementById('bzSex').value;
@@ -12420,20 +12497,20 @@ function bzGJtags(P4, dyGz, lnGz) {
     if (x.g !== dyG) return;
     const gj = bzGJpair(x.z, dyZ2);
     if (!gj || present.indexOf(gj.zhi) >= 0) return;
-    push(res.dy, '原局·' + gj.type + gj.zhi + '（' + bzZhiSS(dayGan0, gj.zhi) + '）');
+    push(res.dy, '原局·' + gj.type + gj.zhi + '（' + bzSSs(bzZhiSS(dayGan0, gj.zhi)) + '）');
   });
   // 流年 × 原局 → 流年牌下写「原局·拱X」
   if (lnZ2) natal.forEach(x => {
     if (x.g !== lnG) return;
     const gj = bzGJpair(x.z, lnZ2);
     if (!gj || present.indexOf(gj.zhi) >= 0) return;
-    push(res.ln, '原局·' + gj.type + gj.zhi + '（' + bzZhiSS(dayGan0, gj.zhi) + '）');
+    push(res.ln, '原局·' + gj.type + gj.zhi + '（' + bzSSs(bzZhiSS(dayGan0, gj.zhi)) + '）');
   });
   // 流年 × 大运（天干须同）→ 流年牌下写「大运·拱X」
   if (dyZ2 && lnZ2 && dyG === lnG) {
     const gj = bzGJpair(dyZ2, lnZ2);
     if (gj && present.indexOf(gj.zhi) < 0) {
-      push(res.ln, '大运·' + gj.type + gj.zhi + '（' + bzZhiSS(dayGan0, gj.zhi) + '）');
+      push(res.ln, '大运·' + gj.type + gj.zhi + '（' + bzSSs(bzZhiSS(dayGan0, gj.zhi)) + '）');
     }
   }
   return res;
@@ -12599,7 +12676,7 @@ function bzRecApply(inp) {
   if (inp.gz) ['bzGzN', 'bzGzY', 'bzGzR', 'bzGzS'].forEach((id, i) => {
     if (inp.gz[i]) document.getElementById(id).value = inp.gz[i];
   });
-  BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_LASTKEY = '';
+  BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; BZ_LASTKEY = '';
   bzRender();
 }
 function bzRecCurKey() {
@@ -13160,7 +13237,7 @@ function bzRender() {
   const D = document.getElementById('bzDayun');
   const L = document.getElementById('bzLiunian');
   const r = bzCalc();
-  if (!r) { P.innerHTML = ''; S.innerHTML = ''; D.innerHTML = ''; L.innerHTML = ''; document.getElementById('bzNayin').innerHTML = ''; var _ss0=document.getElementById('bzShishen'); if(_ss0) _ss0.innerHTML=''; var _ys0=document.getElementById('bzYongshen'); if(_ys0) _ys0.innerHTML=''; return; }
+  if (!r) { P.innerHTML = ''; S.innerHTML = ''; D.innerHTML = ''; L.innerHTML = ''; var _ss0=document.getElementById('bzShishen'); if(_ss0) _ss0.innerHTML=''; var _ys0=document.getElementById('bzYongshen'); if(_ys0) _ys0.innerHTML=''; return; }
   if (r.err) {
     P.innerHTML = '<div class="bz-qi" style="color:#c0392b">' + r.err + '</div>';
     S.innerHTML = ''; D.innerHTML = ''; L.innerHTML = '';
@@ -13268,8 +13345,6 @@ function bzRender() {
   sh += '</div>';
   S.innerHTML = sh;
 
-  const ny = document.getElementById('bzNayin');
-  if (ny) ny.innerHTML = '<div class="t">年柱纳音</div><div class="nyv">' + cols[0].ny + '</div>';
 
   // 用神面板（调候 + 日元）—— 只列用神，命中高亮
   const yueZhi = P4.m.z, dGan = P4.d.g;
@@ -13313,9 +13388,9 @@ function bzRender() {
       const gz = BZ_GZ60[idx], g = gz.charAt(0), z = gz.charAt(1);
       dh += '<div class="bz-c">' +
         '<div class="gr"><span class="ch" style="' + bzC(g) + '">' + g + '</span>' +
-        '<span class="ss" style="' + bzSSC() + '">' + bzSS(day, g) + '</span></div>' +
+        '<span class="ss" style="' + bzSSC() + '">' + bzSSs(bzSS(day, g)) + '</span></div>' +
         '<div class="gr"><span class="ch" style="' + bzCZ(z) + '">' + z + '</span>' +
-        '<span class="ss" style="' + bzSSC() + '">' + bzZhiSS(day, z) + '</span></div>' +
+        '<span class="ss" style="' + bzSSC() + '">' + bzSSs(bzZhiSS(day, z)) + '</span></div>' +
         '</div>';
     }
     dh += '</div></div>';
@@ -13365,11 +13440,11 @@ function bzRender() {
     const dyTag = bzYsTags(gz, P4, true);
     dh += '<div class="bz-cv"><div class="bz-c' + (selDy ? ' on' : '') + '" data-dy="' + i + '">' +
       (dyTag ? '<span class="ysts' + (dyTag.indexOf('class="mj"') >= 0 && dyTag.indexOf('class="ys"') < 0 ? ' mjonly' : '') + '">' + dyTag + '</span>' : '') +
-      '<div class="age">' + xu(d.getStartYear()) + '–' + xu(d.getEndYear()) + '虚岁</div>' +
+      '<div class="age">' + xu(d.getStartYear()) + '</div>' +
       '<div class="gr"><span class="ch" style="' + bzC(g) + '">' + g + '</span>' +
-      '<span class="ss" style="' + bzSSC(bzSS(day, g)) + '">' + bzSS(day, g) + '</span></div>' +
+      '<span class="ss" style="' + bzSSC(bzSS(day, g)) + '">' + bzSSs(bzSS(day, g)) + '</span></div>' +
       '<div class="gr"><span class="ch" style="' + bzCZ(z) + '">' + z + '</span>' +
-      '<span class="ss" style="' + bzSSC(bzZhiSS(day, z)) + '">' + bzZhiSS(day, z) + '</span></div>' +
+      '<span class="ss" style="' + bzSSC(bzZhiSS(day, z)) + '">' + bzSSs(bzZhiSS(day, z)) + '</span></div>' +
       '<div class="yr">' + d.getStartYear() + '</div>' + dySha + '</div>' +
       (function () {
         var tg = bzGJtags(P4, gz, '').dy;
@@ -13391,15 +13466,36 @@ function bzRender() {
   if (BZ_XY) {
     if (!xys.length) { L.innerHTML = ''; return; }
     let xh = '<div class="bz-rowh">小运<small>起运前 · 交运 ' + jyYm + ' · ' + (yun.isForward() ? '顺' : '逆') + '排</small></div><div class="bz-scroll"><div class="bz-cells">';
-    xys.forEach(n => {
-      const gz = n.getGanZhi(), g = gz.charAt(0), z = gz.charAt(1);
-      xh += '<div class="bz-c"><div class="age">' + xu(n.getYear()) + '虚岁</div>' +
-        '<div class="gr"><span class="ch" style="' + bzC(g) + '">' + g + '</span>' +
-        '<span class="ss" style="' + bzSSC() + '">' + bzSS(day, g) + '</span></div>' +
-        '<div class="gr"><span class="ch" style="' + bzCZ(z) + '">' + z + '</span>' +
-        '<span class="ss" style="' + bzSSC() + '">' + bzZhiSS(day, z) + '</span></div>' +
-        '<div class="yr">' + n.getYear() + '</div></div>';
-    });
+      xys.forEach(n => {
+        const gz = n.getGanZhi(), g = gz.charAt(0), z = gz.charAt(1);
+        const selX = (n.getYear() === BZ_XYN);
+        let xSha = '';
+        if (selX) {
+          const sx = bzShaOfGz(gz, P4);
+          if (sx.length) xSha = '<div class="csha">' + sx.map(x => '<span>' + x.name + '</span>').join('') + '</div>';
+        }
+        const xTag = bzYsTags(gz, P4, true);
+        const xMj = !!xTag && xTag.indexOf('class="ys"') < 0;
+        xh += '<div class="bz-cv"><div class="bz-c' + (selX ? ' sel' : '') + '" data-xyn="' + n.getYear() + '">' +
+          (xTag ? '<span class="ysts' + (xMj ? ' mjonly' : '') + '">' + xTag + '</span>' : '') +
+          '<div class="age">' + xu(n.getYear()) + '虚岁</div>' +
+          '<div class="gr"><span class="ch" style="' + bzC(g) + '">' + g + '</span>' +
+          '<span class="ss" style="' + bzSSC(bzSS(day, g)) + '">' + bzSSs(bzSS(day, g)) + '</span></div>' +
+          '<div class="gr"><span class="ch" style="' + bzCZ(z) + '">' + z + '</span>' +
+          '<span class="ss" style="' + bzSSC(bzZhiSS(day, z)) + '">' + bzSSs(bzZhiSS(day, z)) + '</span></div>' +
+          '<div class="yr">' + n.getYear() + '</div>' + xSha + '</div>' +
+          (function () {
+            var tg = bzGJtags(P4, '', gz).ln;
+            return tg.map(function (x) {
+              var i = x.indexOf('（');
+              var a = i > 0 ? x.slice(0, i) : x, b = i > 0 ? x.slice(i) : '';
+              var sh = '';
+              var mm = x.match(/[拱夹](.)（/);
+              if (mm) bzShaForZhi(P4, mm[1]).forEach(function (nm) { sh += '<span class="sh">' + nm + '</span>'; });
+              return '<div class="cgj"><span class="m">' + a + '</span>' + (b ? '<span class="s">' + b + '</span>' : '') + sh + '</div>';
+            }).join('');
+          })() + '</div>';
+      });
     xh += '</div></div>';
     L.innerHTML = xh;
     return;
@@ -13421,9 +13517,9 @@ function bzRender() {
       (lnTag ? '<span class="ysts">' + lnTag + '</span>' : '') +
       '<div class="age">' + xu(n.getYear()) + '虚岁</div>' +
       '<div class="gr"><span class="ch" style="' + bzC(g) + '">' + g + '</span>' +
-      '<span class="ss" style="' + bzSSC(bzSS(day, g)) + '">' + bzSS(day, g) + '</span></div>' +
+      '<span class="ss" style="' + bzSSC(bzSS(day, g)) + '">' + bzSSs(bzSS(day, g)) + '</span></div>' +
       '<div class="gr"><span class="ch" style="' + bzCZ(z) + '">' + z + '</span>' +
-      '<span class="ss" style="' + bzSSC(bzZhiSS(day, z)) + '">' + bzZhiSS(day, z) + '</span></div>' +
+      '<span class="ss" style="' + bzSSC(bzZhiSS(day, z)) + '">' + bzSSs(bzZhiSS(day, z)) + '</span></div>' +
       '<div class="yr">' + n.getYear() + '</div>' + lnSha + '</div>' +
       (function () {
         var tg = bzGJtags(P4, (dy ? dy.getGanZhi() : ''), gz).ln;
@@ -13545,30 +13641,30 @@ document.getElementById('bzMode').addEventListener('change', () => {
     const ids = ['bzGzN', 'bzGzY', 'bzGzR', 'bzGzS'], ks = ['y', 'm', 'd', 't'];
     ks.forEach((k, i) => { document.getElementById(ids[i]).value = BZ_LAST_P[k].g + BZ_LAST_P[k].z; });
   }
-  BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; bzRender();
+  BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender();
 });
 ['bzGzN', 'bzGzY', 'bzGzR', 'bzGzS'].forEach(id => {
-  document.getElementById(id).addEventListener('change', () => { BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; bzRender(); });
+  document.getElementById(id).addEventListener('change', () => { BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender(); });
 });
 
 document.getElementById('bzCal').addEventListener('change', () => {
   const isLunar = document.getElementById('bzCal').value === 'lunar';
   document.getElementById('bzLeap').closest('.bz-leap').hidden = !isLunar;
   document.getElementById('bzLeap').checked = false;
-  BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; bzRender();
+  BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender();
 });
-document.getElementById('bzDT').addEventListener('input', () => { BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; bzRender(); });
-document.getElementById('bzSex').addEventListener('change', () => { BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; bzRender(); });
-document.getElementById('bzJishi').addEventListener('change', () => { BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; bzRender(); });
+document.getElementById('bzDT').addEventListener('input', () => { BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender(); });
+document.getElementById('bzSex').addEventListener('change', () => { BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender(); });
+document.getElementById('bzJishi').addEventListener('change', () => { BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender(); });
 document.getElementById('bzTst').addEventListener('change', () => {
   document.getElementById('bzLoc').hidden = !document.getElementById('bzTst').checked;
-  BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; bzRender();
+  BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender();
 });
-document.getElementById('bzProv').addEventListener('change', () => { BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; bzRender(); });
-document.getElementById('bzCity').addEventListener('change', () => { BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; bzRender(); });
+document.getElementById('bzProv').addEventListener('change', () => { BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender(); });
+document.getElementById('bzCity').addEventListener('change', () => { BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender(); });
 document.getElementById('bzDayun').addEventListener('click', e => {
   const xy = e.target.closest('.bz-c[data-xy]');
-  if (xy) { BZ_XY = true; bzRender(); return; }
+  if (xy) { BZ_XY = !BZ_XY; BZ_XYN = -1; bzRender(); return; }
   const c = e.target.closest('.bz-c[data-dy]');
   if (!c) return;
   BZ_XY = false;
@@ -13577,6 +13673,13 @@ document.getElementById('bzDayun').addEventListener('click', e => {
   bzRender();
 });
 document.getElementById('bzLiunian').addEventListener('click', e => {
+  const cx = e.target.closest('.bz-c[data-xyn]');
+  if (cx) {
+    BZ_XY = true;
+    BZ_XYN = (BZ_XYN === +cx.dataset.xyn) ? -1 : +cx.dataset.xyn;
+    bzRender();
+    return;
+  }
   const c = e.target.closest('.bz-c[data-lny]');
   if (!c) return;
   BZ_LNY = (BZ_LNY === +c.dataset.lny) ? -1 : +c.dataset.lny;
