@@ -71,7 +71,8 @@ body {
 .hh-bazi { flex: 0 0 100%; font-size: 13px; color: #3a5fcd; font-family: "KaiEmbed", "Kaiti SC", "Kaiti", serif; text-align: left; padding-left: 44px; line-height: 1.5; }
 .hh-bazi .bz-t { color: #c0392b; font-size: 12px; font-weight: 600; }
 .hh-bazi .bz-err { color: #c0392b; font-size: 12px; }
-.hh-bazi .bz-ss { color: #c0392b; font-size: 11px; }
+.hh-bazi .bz-ss, .hh-bazi .hh-ss { color: #c0392b; font-size: 11px; }
+.hh-bazi .hh-ss { border: 0 !important; padding: 0 !important; background: none !important; margin: 0 !important; display: inline !important; }
 .hh-bazi .bz-bad { color: #a00; font-weight: 700; }
 .cal-liyue { margin-top: 12px; }
 .ly-h { font-size: 12px; color: #7b5ea7; margin-bottom: 5px; }
@@ -11184,7 +11185,7 @@ function _updateBazi(prefix, calName, tstId, provId, cityId) {
   if (ba && prefix === 'hhFemale') {
     const dp = de.value.split('T')[0].split('-').map(Number);
     const jt = _jiutianmen(dp[0], dp[1], dp[2]);
-    if (jt) jtmMark = '<br><span class="bz-ss' + (jt.level === '不开' ? ' bz-bad' : '') + '">九天门：' + jt.level + '（虚岁 ' + jt.xu + '）</span>';
+    if (jt) jtmMark = '<br><span class="hh-ss' + (jt.level === '不开' ? ' bz-bad' : '') + '">九天门：' + jt.level + '（虚岁 ' + jt.xu + '）</span>';
     // 记录女命年支，供利月判定
     const oldZ = _nvYearZhi;
     _nvYearZhi = ba && ba.length > 1 ? ba.charAt(1) : '';
@@ -11207,7 +11208,7 @@ function _updateBazi(prefix, calName, tstId, provId, cityId) {
   if (ba && (prefix === 'hhMale' || prefix === 'hhFemale')) {
     jhMark = _jinhunMark(ba.charAt(1), prefix === 'hhMale' ? 'male' : 'female');
   }
-  be.innerHTML = ba ? '<span class="bz-t">' + title + '：</span>' + ba + (ssMark ? '<br><span class="bz-ss">⚠ ' + ssMark + '</span>' : '') + (jhMark ? '<br><span class="bz-ss bz-bad">⚠ ' + jhMark + '</span>' : '') + jtmMark : '';
+  be.innerHTML = ba ? '<span class="bz-t">' + title + '：</span>' + ba + (ssMark ? '<br><span class="hh-ss">⚠ ' + ssMark + '</span>' : '') + (jhMark ? '<br><span class="hh-ss bz-bad">⚠ ' + jhMark + '</span>' : '') + jtmMark : '';
 }
 // 年三煞判定：以日历当年年支定三煞，看八字年支是否犯
 var _SAN_SHA = {
