@@ -582,6 +582,8 @@ footer .mark { color: #c9a; font-weight: 600; letter-spacing: 0.5px; }
 #bzGzIn { display: flex; gap: 10px; align-items: flex-start; }
 .bz-gzcol { display: flex; flex-direction: column; gap: 4px; }
 #bzGzIn select { font-family: "KaiEmbed", "Kaiti SC", "Kaiti", serif; font-size: 15px; padding: 4px 2px; width: 50px; min-width: 0; text-align: center; }
+#bzGzIn input#bzGzBaseY { width: 64px; padding: 4px 2px; font-size: 13px; text-align: center; border: 1px solid #e0dbe9; border-radius: 6px; }
+#bzGzIn .bz-gzlab { display: block; font-size: 10px; color: #a89cb8; text-align: center; margin-top: 2px; }
 .bz-name { width: 148px; font-size: 13px; padding: 7px 9px; border: 1px solid #ddd; border-radius: 8px; background: #fff; }
 .bz-name:focus { outline: none; border-color: #b9a6d4; }
 .bz-save { font-size: 13px; padding: 7px 15px; border: 1px solid #7b5ea7; border-radius: 8px;
@@ -698,7 +700,7 @@ footer .mark { color: #c9a; font-weight: 600; letter-spacing: 0.5px; }
   font-family: "KaiEmbed", "Kaiti SC", "Kaiti", serif; }
 .bz-c .ss { font-size: 10px; }
 .bz-c .yr { font-size: 10px; color: #beb6c9; }
-#tab-bazi.bzgz .bz-c .yr { display: none; }
+
 .bz-c .csha { font-size: 9.5px; line-height: 1.55; color: #2e7d32; margin-top: 3px;
   padding-top: 3px; border-top: 1px dashed #d8e8d8; }
 .bz-c .csha span { display: block; white-space: nowrap; }
@@ -1593,6 +1595,7 @@ body.bzshot #shotBar { display: block !important; }
           <span class="bz-gzcol"><select id="bzGzYg" title="月干（选月支即按五虎遁自动，可再改）"></select><select id="bzGzYz" title="月支（选定即排月干）"></select></span>
           <span class="bz-gzcol"><select id="bzGzRg" title="日干"></select><select id="bzGzRz" title="日支"></select></span>
           <span class="bz-gzcol"><select id="bzGzSg" title="时干（选时支即按五鼠遁自动，可再改）"></select><select id="bzGzSz" title="时支（选定即排时干）"></select></span>
+      <span class="bz-gzcol"><input id="bzGzBaseY" type="number" min="1" max="2200" step="1" title="起年（该年柱对应的出生之年，用于推算大运／流年的公历年）" placeholder="起年"><span class="bz-gzlab">起年</span></span>
         </span>
       </span>
       <span class="bz-row">
@@ -1674,7 +1677,7 @@ body.bzshot #shotBar { display: block !important; }
   </div>
 </div>
 <div id="shotBar"><button id="exitShot">退出截图</button></div>
-<footer>标准：易术源流库 · 毕法赋 / 神煞 / 课经 <span id="verTag" style="opacity:.55">v612<br><span class="mark">罗锦宇 · 私人自用 · 谢绝外传</span></footer>
+<footer>标准：易术源流库 · 毕法赋 / 神煞 / 课经 <span id="verTag" style="opacity:.55">v613<br><span class="mark">罗锦宇 · 私人自用 · 谢绝外传</span></footer>
 
 
 
@@ -13242,7 +13245,8 @@ function bzGzRead() {
   };
 }
 // 干支排盘：合成一个 yun（按虚岁 1 起运，一年一「岁」，仅用于驱动大运流年渲染）
-function bzGzYun(P, male) {
+function bzGzYun(P, male, baseY) {
+  const by = +baseY || 0;
   const fwd = (!!BZ_YANG[P.y.g]) === !!male;
   const stepGZ = (g, z, k) => {
     const gi = BZ_GAN10.indexOf(g), zi = BZ_ZHI12.indexOf(z);
@@ -13251,7 +13255,8 @@ function bzGzYun(P, male) {
   };
   const lnAt = (v) => ({
     getYear: () => v,
-    getGanZhi: () => stepGZ(P.y.g, P.y.z, v - 1)
+    // v 为公历年时，第 1 年（起年）即年柱本体；为虚岁时按老逻辑 v-1
+    getGanZhi: () => stepGZ(P.y.g, P.y.z, by ? (v - by) : (v - 1))
   });
   const dyAt = (i) => {
     if (i === 0) {
@@ -13262,11 +13267,11 @@ function bzGzYun(P, male) {
     const st = (i - 1) * 10 + 1, en = i * 10;
     return {
       getGanZhi: () => gz,
-      getStartYear: () => st,
-      getEndYear: () => en,
+      getStartYear: () => by ? (by + st - 1) : st,
+      getEndYear: () => by ? (by + en - 1) : en,
       getStartAge: () => st,
       getEndAge: () => en,
-      getLiuNian: () => { const a = []; for (let j = 0; j < 10; j++) a.push(lnAt(st + j)); return a; },
+      getLiuNian: () => { const a = []; for (let j = 0; j < 10; j++) a.push(lnAt(by ? (by + st - 1 + j) : (st + j))); return a; },
       getXiaoYun: () => []
     };
   };
@@ -14134,7 +14139,13 @@ function bzCalc() {
     const mk = gz => ({ g: gz.charAt(0), z: gz.charAt(1) });
     const P = { y: mk(arr[0]), m: mk(arr[1]), d: mk(arr[2]), t: mk(arr[3]) };
     P.ny = ['y', 'm', 'd', 't'].map(k => bzNy(P[k].g + P[k].z));
-    return { P, gender, isGz: true, yun: bzGzYun(P, gender) };
+    const byEl = document.getElementById('bzGzBaseY');
+    let baseY = byEl ? (+byEl.value || 0) : 0;
+    if (!baseY) {                       // 没填就按年柱推一个最近的同干支年
+      baseY = bzGzDefaultBaseYear(P.y.g + P.y.z);
+      if (byEl && baseY) byEl.value = baseY;
+    }
+    return { P, gender, isGz: true, baseY: baseY, yun: bzGzYun(P, gender, baseY) };
   }
   const dtStr = document.getElementById('bzDT').value;
   if (!dtStr) return null;
@@ -15522,8 +15533,8 @@ function bzRender() {
   }
   const fn1 = document.getElementById('bzFootNote');
   if (fn1) fn1.hidden = false;
-  const birthYear = r.isGz ? 0 : r.solar.getYear();
-  const xu = r.isGz ? (y => y) : (y => y - birthYear + 1);   // 虚岁 = 公历年 - 出生年 + 1
+  const birthYear = r.isGz ? (r.baseY || 0) : r.solar.getYear();
+  const xu = birthYear ? (y => y - birthYear + 1) : (y => y);   // 虚岁 = 公历年 - 出生年 + 1
   const jyYm = yun.getStartSolar().toYmd().slice(0, 7);
   const jyYear = yun.getStartSolar().getYear();
 
@@ -15845,6 +15856,7 @@ document.getElementById('bzMode').addEventListener('change', () => {
   const gz = document.getElementById('bzMode').value === 'gz';
   document.getElementById('bzTimeIn').hidden = gz;
   document.getElementById('bzGzIn').hidden = !gz;
+  if (gz) setTimeout(() => { try { bzGzSyncBaseYear(false); } catch (e) {} }, 0);
     if (gz && BZ_LAST_P) {
       document.getElementById("bzGzNg").value = BZ_LAST_P.y.g;
       document.getElementById("bzGzNz").value = BZ_LAST_P.y.z;
@@ -15857,6 +15869,23 @@ document.getElementById('bzMode').addEventListener('change', () => {
     }
   BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender();
 });
+function bzGzDefaultBaseYear(ygz) {
+  const now = new Date().getFullYear();
+  for (let y = now; y > now - 200; y--) {
+    const i = (((y - 4) % 60) + 60) % 60;
+    if (BZ_GAN10[i % 10] + BZ_ZHI12[i % 12] === ygz) return y;
+  }
+  return 0;
+}
+function bzGzSyncBaseYear(force) {
+  const el = document.getElementById('bzGzBaseY');
+  if (!el) return;
+  const yg = document.getElementById('bzGzNg'), yz = document.getElementById('bzGzNz');
+  if (!yg || !yz) return;
+  if (!force && el.value) return;
+  const y = bzGzDefaultBaseYear(yg.value + yz.value);
+  if (y) el.value = y;
+}
 function bzGzAutoMonth() {
   const yg = document.getElementById("bzGzNg").value;
   const yz = document.getElementById("bzGzYz");
@@ -15870,8 +15899,12 @@ function bzGzAutoHour() {
   if (tg) document.getElementById("bzGzSg").value = tg;
 }
 function bzGzRerender() {
+  bzGzSyncBaseYear(false);
   BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; bzRender();
 }
+["bzGzNg", "bzGzNz"].forEach(id => {
+  document.getElementById(id).addEventListener("change", () => { bzGzSyncBaseYear(true); });
+});
 ["bzGzNg", "bzGzYz"].forEach(id => {
   document.getElementById(id).addEventListener("change", () => { bzGzAutoMonth(); bzGzRerender(); });
 });
