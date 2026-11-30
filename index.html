@@ -1422,6 +1422,18 @@ body.bzshot #shotBar { display: block !important; }
 .fs-ring2 .tabhl.good { fill: rgba(46, 125, 50, .16); stroke: none; }
 .fs-ring2 .tabhl.bad { fill: rgba(192, 57, 43, .16); stroke: none; }
 .fs-ring2 text.tab.on { font-weight: 700; }
+.r1tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 6px;
+  background: #fdecea; color: #c0392b; }
+.r1tag.big { background: #c0392b; color: #fff; }
+.r1b { display: block; width: fit-content; margin: 2px auto 1px; font-style: normal;
+  font-size: 9px; line-height: 1; padding: 1px 3px; border-radius: 5px;
+  background: #fdecea; color: #c0392b; border: 1px solid #f0d6d3;
+  font-family: "KaiEmbed", "Kaiti SC", serif; }
+.r1b.big { background: #c0392b; color: #fff; border-color: #c0392b; }
+.r47o { font-size: 11.5px; line-height: 1.7; color: #4a4458; margin: 2px 0 0; }
+.r47o::first-letter { color: #7b5ea7; }
+.r47w { font-size: 10.5px; line-height: 1.6; color: #9a90a8; margin: 1px 0 3px; }
+.r1b.ok { background: #e8f5e9; color: #2e7d32; border-color: #cfe6cf; }
 </style>
 </head>
 <body>
@@ -1662,7 +1674,7 @@ body.bzshot #shotBar { display: block !important; }
   </div>
 </div>
 <div id="shotBar"><button id="exitShot">退出截图</button></div>
-<footer>标准：易术源流库 · 毕法赋 / 神煞 / 课经 <span id="verTag" style="opacity:.55">v565<br><span class="mark">罗锦宇 · 私人自用 · 谢绝外传</span></footer>
+<footer>标准：易术源流库 · 毕法赋 / 神煞 / 课经 <span id="verTag" style="opacity:.55">v612<br><span class="mark">罗锦宇 · 私人自用 · 谢绝外传</span></footer>
 
 
 
@@ -13296,6 +13308,822 @@ function bzSSC(ss) { return 'color:#8a8098'; }
 let BZ_DYI = -1, BZ_XY = false, BZ_LNY = -1, BZ_XYN = -1, BZ_MERGE = false;
 let BZ_LYUE_ON = false, BZ_LRI_ON = false, BZ_LYUE_M = -1, BZ_LRI_D = -1, BZ_MERGE_LMD = false;
 
+
+
+
+
+
+
+
+
+
+
+
+/* 金口断流年四十七则 —— 已采纳条款之原文（梁湘润《流年法典·流年法则四十七式》） */
+const BZ_R47_ORIG = {
+  1: '禄、刃、印：在四柱俱备者，即是凶兆。散于流年：四柱禄、刃全，入印流年；四柱禄、印全，入刃流年；四柱刃、印全，入禄流年。',
+  2: '八字有二个禄位，天干透印：入比肩流年，只论孤；入劫财流年，可论凶。',
+  3: '日主坐禄，透比肩，入六合日禄流年：官非疾病。三合印者，凶终。',
+  5: '流年与八字日、时，天比地冲，家庭之事，忧伤不吉。',
+  6: '八字合财，流年冲财：无劫财者，流年破财；有劫财者，生病大凶。',
+  8: '天元坐杀，流年合杀者，妻子、子息有灾。',
+  9: '流年与四柱、大运拱日主长生，一年吉祥。',
+  10: '流年与四柱，为干邻地支六合，主家庭一年吉祥。',
+  11: '日坐七杀旺位，流年又为杀库，主一年有疾。',
+  12: '双羊刃，入印流年，主家务事繁多。',
+  13: '自坐印库，入羊刃流年，无比禄印，一年好流年。',
+  14: '自坐财旺，流年遇羊刃：无冲破财，有冲疾病。',
+  16: '杂气财官，四柱有冲，流年再冲，主有亲属故去。',
+  18: '流年地支，合四柱正财，主一年吉祥。',
+  19: '日主坐绝，双六合流年，亦不发。',
+  20: '日、时地支与流年地支，刑克，一年之财难守。',
+  24: '柱、运、岁，三见禄者，一年孤独。',
+  25: '自坐绝，流年亦绝，旺处有灾。',
+  26: '自坐偏印逢冲，一年孤独。',
+  27: '三合拱七杀，七杀流年凶。',
+  28: '三合拱财，羊刃流年凶。',
+  30: '自坐偏印：日绝流年凶；羊刃流年有难。',
+  33: '八字双羊刃，偏财流年大凶。',
+  34: '日主无根，伤官生财流年大凶。',
+  35: '流年与日主，干合支刑，是非忙。',
+  36: '时支财库，流年伤官，主一年有疾。',
+  37: '日主无根，伤官流年，主凶。',
+  39: '时支专位伤官，流年羊刃凶。',
+  41: '羊刃格，偏印流年凶。',
+  42: '八字三合五行，流年天干透者凶。',
+  44: '柱、岁、运，会见三羊刃者凶。',
+  45: '自坐财库，羊刃流年疾病。',
+  46: '四柱有财库，流年财库，男命主有感情不和。',
+  47: '自坐偏印，流年比劫通根者凶。'
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========== 流年断法 · 第 44 条：柱、运、岁 三会羊刃 ==========
+   口径（用户定）：三会局（亥子丑水／寅卯辰木／巳午未火／申酉戌金）之五行 ＝ 日主五行（比劫）时，
+   该三会局即视作「羊刃会」；原局、大运、流年各出一支凑齐三会 → 凶 */
+function bzRule44(P4, lnGz, dyGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!day || !lnGz || !dyGz || !dw) return null;
+  const SANHUI = [['亥','子','丑','水'], ['寅','卯','辰','木'], ['巳','午','未','火'], ['申','酉','戌','金']];
+  const grp = SANHUI.filter(g => g[3] === dw)[0];       // 比劫五行 → 羊刃会
+  if (!grp) return null;
+  const trio = [grp[0], grp[1], grp[2]];
+  const zs = [P4.y.z, P4.m.z, P4.d.z, P4.t.z];
+  const natalHit = trio.filter(z => zs.indexOf(z) >= 0);
+  const dyZ = dyGz.charAt(1), lnZ = lnGz.charAt(1);
+  const dyHit = trio.indexOf(dyZ) >= 0, lnHit = trio.indexOf(lnZ) >= 0;
+  if (!natalHit.length || !dyHit || !lnHit) return null;   // 三者各出一支
+  return {
+    hit: true, level: '凶', kind: '三会羊刃',
+    why: '三会' + dw + '局（' + trio.join('') + '）属比劫＝羊刃，原局见' + natalHit.join('') +
+      '、大运' + dyZ + '、流年' + lnZ + '三者凑齐 → 凶'
+  };
+}
+
+
+/* ================= 第 45 / 46 / 47 条 ================= */
+const BZ_KU_T = { 木:'未', 火:'戌', 金:'丑', 水:'辰', 土:'辰' };
+
+/* 45：日支为财库 + 羊刃流年 */
+function bzRule45(P4, lnGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!day || !P4.d.z || !lnGz || !dw) return null;
+  const cai5 = BZ_KE[dw];
+  if (!cai5 || P4.d.z !== BZ_KU_T[cai5]) return null;        // 日支＝财库
+  const ren = BZ_SHA.yangren[day];
+  if (!ren || lnGz.charAt(1) !== ren) return null;
+  return { hit: true, level: '凶', kind: '坐财库·刃年',
+    why: '日支' + P4.d.z + '为' + cai5 + '（财）之墓库，流年' + lnGz.charAt(1) + '为羊刃 → 病疾' };
+}
+
+/* 46：四柱有财库 + 流年又见财库 */
+function bzRule46(P4, lnGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!day || !lnGz || !dw) return null;
+  const cai5 = BZ_KE[dw];
+  if (!cai5 || !BZ_KU_T[cai5]) return null;
+  const ku = BZ_KU_T[cai5];
+  const zs = [P4.y.z, P4.m.z, P4.d.z, P4.t.z];
+  if (zs.indexOf(ku) < 0) return null;                        // 四柱有财库
+  if (lnGz.charAt(1) !== ku) return null;                     // 流年又见财库
+  return { hit: true, level: '凶', kind: '财库逢财库',
+    why: '四柱已有' + cai5 + '（财）之墓库（' + ku + '），流年又见' + ku + ' → 男命主感情不和' };
+}
+
+/* 47：日支为偏印 + 天干有比肩/劫财 + 流年支为比肩/劫财 */
+function bzRule47(P4, lnGz) {
+  const day = P4.d.g;
+  if (!day || !P4.d.z || !lnGz) return null;
+  const hid = BZ_HIDE[P4.d.z] || [];
+  if (!hid.length || bzSS(day, hid[0]) !== '偏印') return null;      // 日支＝偏印
+  const gans = [P4.y.g, P4.m.g, P4.t.g].filter(Boolean);
+  const biJie = gans.filter(g => ['比肩', '劫财'].indexOf(bzSS(day, g)) >= 0);
+  if (!biJie.length) return null;                                    // 天干有比劫
+  const lz = lnGz.charAt(1);
+  if (!lz) return null;
+  const zss = bzZhiSS(day, lz);
+  if (['比肩', '劫财'].indexOf(zss) < 0) return null;                 // 流年支为比劫
+  return { hit: true, level: '凶', kind: '坐偏印·比劫通根',
+    why: '日支' + P4.d.z + '本气为' + hid[0] + '（偏印），天干见' + biJie.join('、') +
+      '（比劫），流年' + lz + '本气为' + zss + ' → 凶' };
+}
+
+/* ================= 第 35 / 36 / 37 / 39 / 41 / 42 条 ================= */
+const BZ_WUHE_T = { 甲:'己', 己:'甲', 乙:'庚', 庚:'乙', 丙:'辛', 辛:'丙', 丁:'壬', 壬:'丁', 戊:'癸', 癸:'戊' };
+
+/* 35：流年与日柱 天干五合 + 地支相刑 */
+function bzRule35(P4, lnGz) {
+  const c = P4.d;
+  if (!c || !c.g || !c.z || !lnGz) return null;
+  const g = lnGz.charAt(0), z = lnGz.charAt(1);
+  if (BZ_WUHE_T[g] !== c.g) return null;
+  if ((BZ_XING2[z] || []).indexOf(c.z) < 0 && (BZ_XING2[c.z] || []).indexOf(z) < 0) return null;
+  return { hit: true, level: '凶', kind: '合日干·刑日支',
+    why: '流年' + lnGz + '与日柱 ' + c.g + c.z + '：天干五合（' + g + c.g + '）、地支相刑（' + z + c.z + '）→ 是非忙' };
+}
+
+/* 36：时支为财库 + 伤官流年（流年天干为伤官） */
+function bzRule36(P4, lnGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!day || !P4.t.z || !lnGz || !dw) return null;
+  const cai5 = BZ_KE[dw];
+  const KU = { 木:'未', 火:'戌', 金:'丑', 水:'辰', 土:'辰' };
+  if (!cai5 || P4.t.z !== KU[cai5]) return null;
+  const g = lnGz.charAt(0);
+  if (!g || bzSS(day, g) !== '伤官') return null;
+  return { hit: true, level: '凶', kind: '时支财库·伤官年',
+    why: '时支' + P4.t.z + '为' + cai5 + '（财）之墓库，流年' + g + '为伤官 → 主一年有疾' };
+}
+
+/* 37：日元无根 + 伤官流年 */
+function bzRule37(P4, lnGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!day || !lnGz || !dw) return null;
+  const zs = [P4.y.z, P4.m.z, P4.d.z, P4.t.z];
+  if (zs.some(z => (BZ_HIDE[z] || []).some(h => BZ_WX[h] === dw))) return null;
+  const g = lnGz.charAt(0);
+  if (!g || bzSS(day, g) !== '伤官') return null;
+  return { hit: true, level: '凶', kind: '无根·伤官年',
+    why: '日主' + day + '在地支藏干中无同类（无根），流年' + g + '为伤官 → 凶' };
+}
+
+/* 39：时支为子午卯酉且本气伤官 + 羊刃流年 */
+function bzRule39(P4, lnGz) {
+  const day = P4.d.g;
+  if (!day || !P4.t.z || !lnGz) return null;
+  if ('子午卯酉'.indexOf(P4.t.z) < 0) return null;
+  const hid = BZ_HIDE[P4.t.z] || [];
+  if (!hid.length || bzSS(day, hid[0]) !== '伤官') return null;
+  const ren = BZ_SHA.yangren[day];
+  if (!ren || lnGz.charAt(1) !== ren) return null;
+  return { hit: true, level: '凶', kind: '时支伤官·刃年',
+    why: '时支' + P4.t.z + '本气为' + hid[0] + '（伤官），流年' + lnGz.charAt(1) + '为羊刃 → 凶' };
+}
+
+/* 41：羊刃格（月支即羊刃）+ 偏印流年 */
+function bzRule41(P4, lnGz) {
+  const day = P4.d.g;
+  if (!day || !P4.m.z || !lnGz) return null;
+  const ren = BZ_SHA.yangren[day];
+  if (!ren || P4.m.z !== ren) return null;
+  const g = lnGz.charAt(0);
+  if (!g || bzSS(day, g) !== '偏印') return null;
+  return { hit: true, level: '凶', kind: '羊刃格·偏印年',
+    why: '月支' + P4.m.z + '为日主之羊刃（羊刃格），流年' + g + '为偏印 → 凶' };
+}
+
+/* 42：原局三合财→流年见财凶；原局三合食伤→流年见食伤凶 */
+function bzRule42(P4, lnGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!day || !lnGz || !dw) return null;
+  const g = lnGz.charAt(0);
+  if (!g) return null;
+  const ss = bzSS(day, g);
+  const cai5 = BZ_KE[dw], shi5 = BZ_SHENG[dw];
+  const trioCai = bzNatalSanhe(P4, cai5);
+  if (trioCai && ['正财', '偏财'].indexOf(ss) >= 0) {
+    return { hit: true, level: '凶', kind: '三合财·财年',
+      why: '原局地支成' + cai5 + '（财）三合局（' + trioCai.join('') + '），流年' + g + '为' + ss + ' → 凶' };
+  }
+  const trioShi = bzNatalSanhe(P4, shi5);
+  if (trioShi && ['食神', '伤官'].indexOf(ss) >= 0) {
+    return { hit: true, level: '凶', kind: '三合食伤·食伤年',
+      why: '原局地支成' + shi5 + '（食伤）三合局（' + trioShi.join('') + '），流年' + g + '为' + ss + ' → 凶' };
+  }
+  return null;
+}
+
+/* ================= 第 27 / 28 / 30 / 33 / 34 条 ================= */
+const BZ_SANHE_T = [['申','子','辰','水'], ['亥','卯','未','木'], ['寅','午','戌','火'], ['巳','酉','丑','金']];
+function bzNatalSanhe(P4, wx) {
+  const grp = BZ_SANHE_T.filter(g => g[3] === wx)[0];
+  if (!grp) return null;
+  const zs = [P4.y.z, P4.m.z, P4.d.z, P4.t.z];
+  return [grp[0], grp[1], grp[2]].every(z => zs.indexOf(z) >= 0) ? grp.slice(0, 3) : null;
+}
+
+/* 27：原局三合七杀 + 七杀流年（流年天干为七杀） */
+function bzRule27(P4, lnGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!day || !lnGz || !dw) return null;
+  const sha5 = Object.keys(BZ_KE).filter(k => BZ_KE[k] === dw)[0];
+  if (!sha5) return null;
+  const trio = bzNatalSanhe(P4, sha5);
+  if (!trio) return null;                                   // 原局成七杀三合局
+  const g = lnGz.charAt(0);
+  if (!g || bzSS(day, g) !== '七杀') return null;            // 七杀流年（天干）
+  return { hit: true, level: '凶', kind: '三合杀·杀年',
+    why: '原局地支成' + sha5 + '（七杀）三合局（' + trio.join('') + '），流年' + g + '为七杀 → 凶' };
+}
+
+/* 28：原局三合财 + 羊刃流年 */
+function bzRule28(P4, lnGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!day || !lnGz || !dw) return null;
+  const cai5 = BZ_KE[dw];
+  const trio = bzNatalSanhe(P4, cai5);
+  if (!trio) return null;
+  const ren = BZ_SHA.yangren[day];
+  if (!ren || lnGz.charAt(1) !== ren) return null;
+  return { hit: true, level: '凶', kind: '三合财·刃年',
+    why: '原局地支成' + cai5 + '（财）三合局（' + trio.join('') + '），流年' + lnGz.charAt(1) + '为羊刃 → 凶' };
+}
+
+/* 30：日支为偏印 + 流年支为绝 或 羊刃 */
+function bzRule30(P4, lnGz) {
+  const day = P4.d.g;
+  if (!day || !P4.d.z || !lnGz) return null;
+  const hid = BZ_HIDE[P4.d.z] || [];
+  if (!hid.length || bzSS(day, hid[0]) !== '偏印') return null;   // 日支＝偏印
+  const JUE = { 甲:'申', 乙:'酉', 丙:'亥', 丁:'子', 戊:'亥', 己:'子', 庚:'寅', 辛:'卯', 壬:'巳', 癸:'午' };
+  const lz = lnGz.charAt(1);
+  const ren = BZ_SHA.yangren[day];
+  if (lz === JUE[day]) return { hit: true, level: '凶', kind: '坐偏印·绝年',
+    why: '日支' + P4.d.z + '本气为' + hid[0] + '（偏印），流年' + lz + '为日主之绝地 → 凶' };
+  if (ren && lz === ren) return { hit: true, level: '凶', kind: '坐偏印·刃年',
+    why: '日支' + P4.d.z + '本气为' + hid[0] + '（偏印），流年' + lz + '为羊刃 → 有难' };
+  return null;
+}
+
+/* 33：原局双羊刃 + 偏财流年（流年天干为偏财） */
+function bzRule33(P4, lnGz) {
+  const day = P4.d.g;
+  if (!day || !lnGz) return null;
+  const ren = BZ_SHA.yangren[day];
+  if (!ren) return null;
+  const cnt = [P4.y.z, P4.m.z, P4.d.z, P4.t.z].filter(z => z === ren).length;
+  if (cnt < 2) return null;                                  // 双羊刃
+  const g = lnGz.charAt(0);
+  if (!g || bzSS(day, g) !== '偏财') return null;
+  return { hit: true, level: '凶', kind: '双羊刃·偏财年',
+    why: '原局地支两见羊刃（' + ren + '×' + cnt + '），流年' + g + '为偏财 → 凶' };
+}
+
+/* 34：日主无根（地支藏干无同五行）＋ 天干有财→伤官年凶；天干有伤官→财年凶 */
+function bzRule34(P4, lnGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!day || !lnGz || !dw) return null;
+  const zs = [P4.y.z, P4.m.z, P4.d.z, P4.t.z];
+  const rooted = zs.some(z => (BZ_HIDE[z] || []).some(h => BZ_WX[h] === dw));
+  if (rooted) return null;                                   // 无根
+  const gans = [P4.y.g, P4.m.g, P4.t.g].filter(Boolean);
+  const hasCai = gans.some(g => ['正财', '偏财'].indexOf(bzSS(day, g)) >= 0);
+  const hasShang = gans.some(g => bzSS(day, g) === '伤官');
+  const g = lnGz.charAt(0);
+  if (!g) return null;
+  const ss = bzSS(day, g);
+  if (hasCai && ss === '伤官') {
+    return { hit: true, level: '凶', kind: '无根·财逢伤',
+      why: '日主' + day + '在地支藏干中无同类（无根），天干透财，流年' + g + '为伤官 → 凶' };
+  }
+  if (hasShang && ['正财', '偏财'].indexOf(ss) >= 0) {
+    return { hit: true, level: '凶', kind: '无根·伤逢财',
+      why: '日主' + day + '在地支藏干中无同类（无根），天干透伤官，流年' + g + '为' + ss + ' → 凶' };
+  }
+  return null;
+}
+
+/* ========== 流年断法 · 第 26 条：自坐偏印 + 流年冲日支 ==========
+   口径（用户定）：日支本气十神为偏印；流年地支冲日支 → 凶（一年孤独） */
+function bzRule26(P4, lnGz) {
+  const day = P4.d.g;
+  if (!day || !P4.d.z || !lnGz) return null;
+  const hid = BZ_HIDE[P4.d.z] || [];
+  if (!hid.length) return null;
+  if (bzSS(day, hid[0]) !== '偏印') return null;          // 日支本气＝偏印
+  const lz = lnGz.charAt(1);
+  if (!lz || BZ_CHONG2[lz] !== P4.d.z) return null;        // 流年冲日支
+  return {
+    hit: true, level: '凶', kind: '坐偏印逢冲',
+    why: '日支' + P4.d.z + '本气为' + hid[0] + '（偏印），流年' + lz + '冲之 → 一年孤独'
+  };
+}
+
+/* ========== 流年断法 · 第 25 条：自坐绝 + 流年亦绝 ==========
+   口径（用户定）：日支为日主之绝位，流年地支亦为绝（同一支，即伏吟于绝）→ 凶（旺处有灾） */
+function bzRule25(P4, lnGz) {
+  const day = P4.d.g;
+  if (!day || !P4.d.z || !lnGz) return null;
+  const JUE = { 甲:'申', 乙:'酉', 丙:'亥', 丁:'子', 戊:'亥', 己:'子', 庚:'寅', 辛:'卯', 壬:'巳', 癸:'午' };
+  const jz = JUE[day];
+  if (!jz) return null;
+  if (P4.d.z !== jz) return null;                       // 日支＝绝
+  if (lnGz.charAt(1) !== jz) return null;               // 流年支亦为绝
+  return {
+    hit: true, level: '凶', kind: '坐绝逢绝',
+    why: '日支' + jz + '为日主' + day + '之绝位，流年' + lnGz + '又见绝（伏吟）→ 旺处有灾'
+  };
+}
+
+/* ========== 流年断法 · 第 24 条：柱、运、岁三见禄 ==========
+   口径（用户定）：原局地支有禄、大运地支为禄、流年地支为禄，三者同时 → 凶（一年孤独） */
+function bzRule24(P4, lnGz, dyGz) {
+  const day = P4.d.g;
+  if (!day || !lnGz || !dyGz) return null;
+  const lu = BZ_SHA.ganlu[day];
+  if (!lu) return null;
+  const zs = [P4.y.z, P4.m.z, P4.d.z, P4.t.z];
+  if (zs.indexOf(lu) < 0) return null;                     // 原局有禄
+  if (dyGz.charAt(1) !== lu) return null;                  // 大运支为禄
+  if (lnGz.charAt(1) !== lu) return null;                  // 流年支为禄
+  return {
+    hit: true, level: '凶', kind: '三见禄',
+    why: '原局、大运' + dyGz + '、流年' + lnGz + '三处皆见日主' + day + '之禄（' + lu + '）→ 一年孤独'
+  };
+}
+
+/* ========== 流年断法 · 第 20 条：日／时支与流年支「相刑」 ==========
+   口径（用户定）：只取「刑」，不取五行相克。日支或时支与流年支相刑 → 凶（一年之财难守） */
+function bzRule20(P4, lnGz) {
+  if (!lnGz) return null;
+  const lz = lnGz.charAt(1);
+  if (!lz) return null;
+  const hits = [];
+  [['日支', P4.d && P4.d.z], ['时支', P4.t && P4.t.z]].forEach(it => {
+    const z = it[1];
+    if (!z) return;
+    if ((BZ_XING2[lz] || []).indexOf(z) >= 0 || (BZ_XING2[z] || []).indexOf(lz) >= 0) hits.push(it[0] + z);
+  });
+  if (!hits.length) return null;
+  return {
+    hit: true, level: '凶', kind: '日时相刑',
+    why: '流年' + lz + '与' + hits.join('、') + '相刑 → 一年之财难守'
+  };
+}
+
+/* ========== 流年断法 · 第 19 条：日主坐绝 + 流年双合某柱 ==========
+   口径（用户定）：日支为日主之绝位；流年与四柱某一柱「天干五合 ＋ 地支六合」同时成立（双合）
+   → 不发（本版按凶标记） */
+function bzRule19(P4, lnGz) {
+  const day = P4.d.g;
+  if (!day || !P4.d.z || !lnGz) return null;
+  const JUE = { 甲:'申', 乙:'酉', 丙:'亥', 丁:'子', 戊:'亥', 己:'子', 庚:'寅', 辛:'卯', 壬:'巳', 癸:'午' };
+  if (P4.d.z !== JUE[day]) return null;                        // 日支＝绝位
+  const g = lnGz.charAt(0), z = lnGz.charAt(1);
+  if (!g || !z) return null;
+  const WUHE = { 甲:'己', 己:'甲', 乙:'庚', 庚:'乙', 丙:'辛', 辛:'丙', 丁:'壬', 壬:'丁', 戊:'癸', 癸:'戊' };
+  const hits = [];
+  [['年柱', P4.y], ['月柱', P4.m], ['日柱', P4.d], ['时柱', P4.t]].forEach(it => {
+    const c = it[1];
+    if (!c || !c.g || !c.z) return;
+    if (WUHE[g] === c.g && BZ_LIUHE[z] === c.z) hits.push(it[0] + ' ' + c.g + c.z + '（天干五合·地支六合）');
+  });
+  if (!hits.length) return null;
+  return {
+    hit: true, level: '凶', kind: '坐绝·双合',
+    why: '日支' + P4.d.z + '为日主' + day + '之绝位，流年' + lnGz + '与' + hits.join('、') + '双合 → 不发'
+  };
+}
+
+/* ========== 流年断法 · 第 18 条：流年与四柱／大运三合财局 → 吉 ==========
+   口径（用户定）：流年支参与，与「原局四支 ＋ 大运支」合成「财星五行」之三合局 → 吉 */
+function bzRule18(P4, lnGz, dyGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!day || !lnGz || !dw) return null;
+  const cai5 = BZ_KE[dw];
+  if (!cai5) return null;
+  const SANHE = [['申','子','辰','水'], ['亥','卯','未','木'], ['寅','午','戌','火'], ['巳','酉','丑','金']];
+  const grp = SANHE.filter(g => g[3] === cai5)[0];
+  if (!grp) return null;                                    // 土无三合
+  const lz = lnGz.charAt(1);
+  if (!lz) return null;
+  if ([grp[0], grp[1], grp[2]].indexOf(lz) < 0) return null;   // 流年必须参与
+  const pool = [P4.y.z, P4.m.z, P4.d.z, P4.t.z, dyGz ? dyGz.charAt(1) : '', lz].filter(Boolean);
+  const base = [P4.y.z, P4.m.z, P4.d.z, P4.t.z, dyGz ? dyGz.charAt(1) : ''].filter(Boolean);
+  const baseFull = [grp[0], grp[1], grp[2]].every(z => base.indexOf(z) >= 0);
+  if (![grp[0], grp[1], grp[2]].every(z => pool.indexOf(z) >= 0)) return null;
+  return {
+    hit: true, level: '吉', kind: '三合财局',
+    why: '流年' + lz + (baseFull ? '与' + (dyGz ? '大运／' : '') + '原局已成' : '补齐全') +
+      cai5 + '（财）三合局（' + grp.slice(0, 3).join('') + '）→ 一年吉祥'
+  };
+}
+
+/* ========== 流年断法 · 第 16 条：杂气财官 + 四柱有冲 + 流年再冲 ==========
+   格之判定（依梁湘润）：月支为辰戌丑未（杂气），且月支所藏「财星／官星」透于天干
+   触发：四柱地支之间已有相冲；流年支再冲四柱之支 → 凶 */
+function bzRule16(P4, lnGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!day || !lnGz || !dw) return null;
+  const yz = P4.m.z;
+  if ('辰戌丑未'.indexOf(yz) < 0) return null;              // 月支＝杂气
+  const hid = BZ_HIDE[yz] || [];
+  const gans = [P4.y.g, P4.m.g, P4.t.g].filter(Boolean);
+  // 月支所藏之财星／官星，是否透于天干
+  const tou = [];
+  hid.forEach(h => {
+    const ss = bzSS(day, h);
+    if (['正财', '偏财', '正官', '七杀'].indexOf(ss) < 0) return;
+    if (gans.indexOf(h) >= 0) tou.push(h + '（' + ss + '）');
+  });
+  if (!tou.length) return null;                             // 财官透干 → 成杂气财官格
+  const zs = [P4.y.z, P4.m.z, P4.d.z, P4.t.z];
+  // 四柱之间是否已有相冲
+  let natalChong = null;
+  for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
+    if (BZ_CHONG2[zs[i]] === zs[j]) natalChong = zs[i] + zs[j];
+  }
+  if (!natalChong) return null;                             // 四柱有冲
+  const lz = lnGz.charAt(1);
+  const chong = zs.filter(z => BZ_CHONG2[lz] === z);
+  if (!chong.length) return null;                           // 流年再冲
+  return {
+    hit: true, level: '凶', kind: '杂气财官·再冲',
+    why: '月支' + yz + '（杂气）所藏财官透干（' + tou.join('、') + '），四柱已有' + natalChong +
+      '之冲，流年' + lz + '再冲' + chong.join('') + ' → 凶'
+  };
+}
+
+/* ========== 流年断法 · 第 14 条：日支财旺位 + 羊刃流年 ==========
+   口径（用户定）：日支为子午卯酉（财旺位）且本气十神为财（正财／偏财）；
+   流年支为日主之羊刃 → 凶 */
+function bzRule14(P4, lnGz) {
+  const day = P4.d.g;
+  if (!day || !P4.d.z || !lnGz) return null;
+  if ('子午卯酉'.indexOf(P4.d.z) < 0) return null;                 // 财旺位（四正）
+  const hid = BZ_HIDE[P4.d.z] || [];
+  if (!hid.length) return null;
+  const ss0 = bzSS(day, hid[0]);
+  if (ss0 !== '正财' && ss0 !== '偏财') return null;               // 本气为财
+  const ren = BZ_SHA.yangren[day];
+  const lz = lnGz.charAt(1);
+  if (!ren || lz !== ren) return null;                             // 羊刃流年
+  return {
+    hit: true, level: '凶', kind: '财旺坐支·羊刃流年',
+    why: '日支' + P4.d.z + '本气为' + hid[0] + '（' + ss0 + '，财旺位），流年' + lz + '为日主之羊刃 → 凶'
+  };
+}
+
+/* ========== 流年断法 · 第 13 条：自坐印库 + 羊刃流年（无比禄印） ==========
+   口径（用户定）：日支为「印星五行」之墓库；流年支为日主之羊刃；
+   且原局天干无比肩、天干无印、地支无禄 → 吉（一年好流年） */
+function bzRule13(P4, lnGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!day || !P4.d.z || !lnGz || !dw) return null;
+  const yin5 = Object.keys(BZ_SHENG).filter(k => BZ_SHENG[k] === dw)[0];
+  if (!yin5) return null;
+  const KU = { 木:'未', 火:'戌', 金:'丑', 水:'辰', 土:'辰' };
+  if (P4.d.z !== KU[yin5]) return null;                       // 日支＝印库
+  const ren = BZ_SHA.yangren[day];
+  const lz = lnGz.charAt(1);
+  if (!ren || lz !== ren) return null;                        // 羊刃流年
+  const gans = [P4.y.g, P4.m.g, P4.t.g];
+  const hasBi = gans.some(g => g && bzSS(day, g) === '比肩');   // 天干有比肩
+  const hasYin = gans.some(g => g && BZ_WX[g] === yin5);        // 天干有印
+  const lu = BZ_SHA.ganlu[day];
+  const hasLu = !!(lu && [P4.y.z, P4.m.z, P4.d.z, P4.t.z].indexOf(lu) >= 0);   // 地支有禄
+  if (hasBi || hasYin || hasLu) return null;
+  return {
+    hit: true, level: '吉', kind: '印库·羊刃流年',
+    why: '日支' + P4.d.z + '为' + yin5 + '（印）之墓库，流年' + lz + '为日主之羊刃，且原局无比肩、无印、无禄 → 一年好流年'
+  };
+}
+
+/* ========== 流年断法 · 第 12 条：双羊刃 + 印流年 ==========
+   口径（用户定）：原局地支见**两个羊刃**（日主之刃出现两次），流年天干为印 → 凶
+   （印沿用前几条口径：只认天干） */
+function bzRule12(P4, lnGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!day || !lnGz || !dw) return null;
+  const ren = BZ_SHA.yangren[day];
+  if (!ren) return null;
+  const cnt = [P4.y.z, P4.m.z, P4.d.z, P4.t.z].filter(z => z === ren).length;
+  if (cnt < 2) return null;                               // 两个羊刃
+  const yin5 = Object.keys(BZ_SHENG).filter(k => BZ_SHENG[k] === dw)[0];
+  if (!yin5) return null;
+  const g = lnGz.charAt(0);
+  if (!g || BZ_WX[g] !== yin5) return null;               // 印流年（天干为印）
+  return {
+    hit: true, level: '凶', kind: '双羊刃·印流年',
+    why: '原局地支两见日主之刃（' + ren + '×' + cnt + '），流年' + g + '为' + yin5 + '（印）→ 凶'
+  };
+}
+
+/* ========== 流年断法 · 第 11 条：日支七杀专位 + 流年杀库 ==========
+   口径（用户定）：日支为「子午卯酉」四正之一，且其本气为七杀（七杀专位）；
+   流年支 = 七杀五行的墓库 → 凶（一年有疾） */
+function bzRule11(P4, lnGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!day || !P4.d.z || !lnGz || !dw) return null;
+  if ('子午卯酉'.indexOf(P4.d.z) < 0) return null;                 // 日支须为四正专位
+  const hid = BZ_HIDE[P4.d.z] || [];
+  if (!hid.length || bzSS(day, hid[0]) !== '七杀') return null;     // 本气＝七杀
+  const sha5 = Object.keys(BZ_KE).filter(k => BZ_KE[k] === dw)[0];  // 七杀五行（克我）
+  if (!sha5) return null;
+  const KU = { 木:'未', 火:'戌', 金:'丑', 水:'辰', 土:'辰' };
+  const ku = KU[sha5];
+  const lz = lnGz.charAt(1);
+  if (!ku || lz !== ku) return null;                                // 流年＝杀库
+  return {
+    hit: true, level: '凶', kind: '七杀专位·杀库',
+    why: '日支' + P4.d.z + '本气为' + hid[0] + '（七杀专位），流年' + lz + '为' + sha5 + '之墓库（杀库）→ 一年有疾'
+  };
+}
+
+/* ========== 流年断法 · 第 10 条：天干相同 + 地支六合 ==========
+   口径（用户定）：流年天干与某一柱天干相同，且流年地支与该柱地支六合 → 吉（家庭一年吉祥） */
+function bzRule10(P4, lnGz) {
+  if (!lnGz) return null;
+  const g = lnGz.charAt(0), z = lnGz.charAt(1);
+  if (!g || !z) return null;
+  const hits = [];
+  [['年柱', P4.y], ['月柱', P4.m], ['日柱', P4.d], ['时柱', P4.t]].forEach(it => {
+    const c = it[1];
+    if (!c || !c.g || !c.z) return;
+    if (c.g === g && BZ_LIUHE[z] === c.z) hits.push(it[0] + ' ' + c.g + c.z);
+  });
+  if (!hits.length) return null;
+  return {
+    hit: true, level: '吉', kind: '干支同合',
+    why: '流年' + lnGz + '与' + hits.join('、') + '天干相同、地支六合 → 家庭一年吉祥'
+  };
+}
+
+/* ========== 流年断法 · 第 9 条：拱夹出日主长生 ==========
+   口径（用户定）：流年参与拱夹，拱出来的那一支正是日主的「长生」→ 吉（一年吉祥）
+   拱夹判定：三合缺一（原局＋大运＋流年凑出两支，缺的一支被「拱」） */
+function bzRule9(P4, lnGz, dyGz) {
+  const day = P4.d.g;
+  if (!day || !lnGz) return null;
+  const CS = { 甲:'亥', 乙:'午', 丙:'寅', 丁:'酉', 戊:'寅', 己:'酉', 庚:'巳', 辛:'子', 壬:'申', 癸:'卯' };
+  const csZhi = CS[day];                       // 日主长生之支
+  if (!csZhi) return null;
+  const lz = lnGz.charAt(1);
+  if (!lz) return null;
+  const natal = [P4.y.z, P4.m.z, P4.d.z, P4.t.z].filter(Boolean);
+  // 长生即使已在原局，仍按拱夹计（用户口径）
+  const dyZ = dyGz ? dyGz.charAt(1) : '';
+  // 参与拱夹的两支：一支必须是流年支，另一支来自原局或大运
+  const partners = natal.concat(dyZ ? [dyZ] : []);
+  let hit = null, how = '';
+  partners.forEach(pz => {
+    const gj = (typeof bzGJpair === 'function') ? bzGJpair(pz, lz) : null;
+    if (gj && gj.zhi === csZhi && !hit) { hit = gj; how = pz; }
+  });
+  if (!hit) return null;
+  return {
+    hit: true, level: '吉', kind: '拱夹日主长生',
+    why: '流年' + lz + '与' + how + '相' + hit.type + '，' + hit.type + '出「' + csZhi + '」正是日主' + day + '之长生 → 一年吉祥'
+  };
+}
+
+/* ========== 流年断法 · 第 8 条：天元坐杀 + 三合七杀（流年参与） ==========
+   前提（用户定）：日支本气十神为「七杀」（天元坐杀）
+   触发（用户修订）：流年支参与，与「原局四支 ＋ 大运支」凑成「七杀五行」三合局 → 凶（妻子、子息有灾） */
+function bzRule8(P4, lnGz, dyGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!day || !P4.d.z || !lnGz || !dw) return null;
+  const hid = BZ_HIDE[P4.d.z] || [];
+  if (!hid.length) return null;
+  if (bzSS(day, hid[0]) !== '七杀') return null;           // 日支本气＝七杀
+  const sha5 = Object.keys(BZ_KE).filter(k => BZ_KE[k] === dw)[0];   // 七杀五行（克我）
+  if (!sha5) return null;
+  const lz = lnGz.charAt(1);
+  if (!lz) return null;
+  const SANHE = [['申','子','辰','水'], ['亥','卯','未','木'], ['寅','午','戌','火'], ['巳','酉','丑','金']];
+  const grp = SANHE.filter(g => g[3] === sha5)[0];
+  if (!grp) return null;
+  if ([grp[0], grp[1], grp[2]].indexOf(lz) < 0) return null;          // 流年必须参与
+  const base = [P4.y.z, P4.m.z, P4.d.z, P4.t.z, dyGz ? dyGz.charAt(1) : ''].filter(Boolean);
+  const baseFull = [grp[0], grp[1], grp[2]].every(z => base.indexOf(z) >= 0);
+  const pool = base.concat([lz]);
+  if (![grp[0], grp[1], grp[2]].every(z => pool.indexOf(z) >= 0)) return null;   // 三合齐
+  return {
+    hit: true, level: '凶', kind: '天元坐杀·三合杀',
+    why: '日支' + P4.d.z + '本气为' + hid[0] + '（七杀）；' +
+      (baseFull
+        ? '原局／大运已成' + sha5 + '三合局，流年' + lz + '同属三合之一（' + grp.slice(0, 3).join('') + '）→ 妻子子息有灾'
+        : '流年' + lz + '补齐全' + sha5 + '（七杀）三合局（' + grp.slice(0, 3).join('') + '）→ 妻子子息有灾')
+  };
+}
+
+/* ========== 流年断法 · 第 6 条：原局地支三合财局，流年冲财 ==========
+   口径（用户定）：原局地支成「财星五行」三合局；流年支冲财局之支 → 凶。
+   原书分「无劫财者破财 / 有劫财者生病大凶」，用户要求：两种情形**都判符合**（都凶）。 */
+function bzRule6(P4, lnGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!dw || !lnGz) return null;
+  const cai5 = BZ_KE[dw];
+  if (!cai5) return null;
+  const SANHE = [['申','子','辰','水'], ['亥','卯','未','木'], ['寅','午','戌','火'], ['巳','酉','丑','金']];
+  const grp = SANHE.filter(g => g[3] === cai5)[0];
+  if (!grp) return null;
+  const zs = [P4.y.z, P4.m.z, P4.d.z, P4.t.z];
+  const trio = [grp[0], grp[1], grp[2]];
+  if (!trio.every(z => zs.indexOf(z) >= 0)) return null;      // 原局成三合财局
+  const lz = lnGz.charAt(1);
+  if (!lz) return null;
+  const chong = trio.filter(z => BZ_CHONG2[lz] === z);
+  if (!chong.length) return null;                              // 流年冲财
+  const jieCai = [P4.y.g, P4.m.g, P4.t.g].some(g => bzSS(day, g) === '劫财');   // 只认天干
+  return {
+    hit: true, level: '凶', kind: '三合财·流年冲',
+    why: '原局地支成' + cai5 + '（财）三合局，流年' + lz + '冲' + chong.join('') +
+      (jieCai ? '，天干有劫财 → 生病大凶' : '，无劫财 → 破财')
+  };
+}
+
+/* ========== 流年断法 · 第 5 条：天比地冲（日柱或时柱） ==========
+   口径（用户定）：流年天干与日干（或时干）五行相同，且流年地支与那一支相冲 → 凶 */
+function bzRule5(P4, lnGz) {
+  if (!lnGz) return null;
+  const g = lnGz.charAt(0), z = lnGz.charAt(1);
+  const gw = BZ_WX[g];
+  if (!gw || !z) return null;
+  const hits = [];
+  [['日柱', P4.d], ['时柱', P4.t]].forEach(it => {
+    const c = it[1];
+    if (!c || !c.g || !c.z) return;
+    if (BZ_WX[c.g] === gw && BZ_CHONG2[z] === c.z) hits.push(it[0] + ' ' + c.g + c.z);
+  });
+  if (!hits.length) return null;
+  return {
+    hit: true, level: '凶', kind: '天比地冲',
+    why: '流年' + lnGz + '与' + hits.join('、') + '天干五行同（' + gw + '）、地支相冲 → 凶'
+  };
+}
+
+/* ========== 流年断法 · 第 3 条：日支坐禄 + 天干透比肩 + 流年支六合日支 ==========
+   口径（用户定）：日支即日主之禄；原局天干（年/月/时）透比肩；流年地支与日支六合 → 凶 */
+function bzRule3(P4, lnGz, dyGz) {
+  const day = P4.d.g;
+  if (!day || !P4.d.z || !lnGz) return null;
+  const lu = BZ_SHA.ganlu[day];
+  if (!lu || P4.d.z !== lu) return null;                 // 日支＝日主之禄
+  const biGan = [['年干', P4.y.g], ['月干', P4.m.g], ['时干', P4.t.g]]
+    .filter(it => it[1] && bzSS(day, it[1]) === '比肩').map(it => it[0] + it[1]);
+  if (!biGan.length) return null;                        // 天干透比肩
+  const lz = lnGz.charAt(1);
+  if (!lz) return null;
+  // 触发一：流年支六合日支
+  if (BZ_LIUHE[lz] === P4.d.z) {
+    return {
+      hit: true, level: '凶', kind: '六合',
+      why: '日支' + P4.d.z + '即日主' + day + '之禄，天干见比肩（' + biGan.join('、') + '），流年' + lz + '六合日支 → 凶'
+    };
+  }
+  // 触发二：三合印局（流年支参与，凑齐者来自原局／大运）
+  const yin5 = Object.keys(BZ_SHENG).filter(k => BZ_SHENG[k] === BZ_WX[day])[0];
+  if (yin5) {
+    const pool = [P4.y.z, P4.m.z, P4.d.z, P4.t.z, dyGz ? dyGz.charAt(1) : '', lz].filter(Boolean);
+    const SANHE = [['申','子','辰','水'], ['亥','卯','未','木'], ['寅','午','戌','火'], ['巳','酉','丑','金']];
+    const grp = SANHE.filter(g => g[3] === yin5)[0];
+    if (grp && grp.indexOf(lz) >= 0 && [grp[0], grp[1], grp[2]].every(z => pool.indexOf(z) >= 0)) {
+      return {
+        hit: true, level: '凶', kind: '三合印',
+        why: '日支' + P4.d.z + '即日主' + day + '之禄，天干见比肩（' + biGan.join('、') + '），流年' + lz + '与命局／大运合成' + yin5 + '（印）三合局 → 凶'
+      };
+    }
+  }
+  return null;
+}
+
+/* ========== 流年断法 · 第 2 条：二禄透印，比肩／劫财流年 ==========
+   口径（用户定）：
+   · 原局带两个禄神（日主之禄在四支中出现两次）
+   · 且天干有印（原局天干透印即可）
+   · 流年天干为比肩或劫财 → 凶 */
+function bzRule2(P4, lnGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!dw || !lnGz) return null;
+  const lu = BZ_SHA.ganlu[day];
+  if (!lu) return null;
+  const zs = [P4.y.z, P4.m.z, P4.d.z, P4.t.z];
+  const luCnt = zs.filter(z => z === lu).length;
+  if (luCnt < 2) return null;
+  const yin5 = Object.keys(BZ_SHENG).filter(k => BZ_SHENG[k] === dw)[0];
+  const yinGan = [['年干', P4.y.g], ['月干', P4.m.g], ['时干', P4.t.g]]
+    .filter(it => it[1] && BZ_WX[it[1]] === yin5).map(it => it[0] + it[1]);
+  if (!yinGan.length) return null;
+  const ss = bzSS(day, lnGz.charAt(0));
+  if (ss !== '比肩' && ss !== '劫财') return null;
+  return {
+    hit: true, level: '凶',
+    why: '原局两禄（' + lu + '×' + luCnt + '）＋印（' + yinGan.join('、') + '），流年' + lnGz.charAt(0) + '为' + ss + ' → 凶'
+  };
+}
+
+/* ========== 流年断法 · 第 1 条：禄刃印俱全 ==========
+   口径（用户定）：
+   · 印 —— 只认天干：原局天干透印 / 大运天干为印 / 流年天干为印；地支藏印不算
+   · 禄、刃 —— 神煞之支：原局四支 / 大运支 / 流年支 任一处出现即算
+   · 三者同现于该年 → 凶（原书：禄刃印俱全者即是凶兆） */
+function bzRule1(P4, dyGz, lnGz) {
+  const day = P4.d.g, dw = BZ_WX[day];
+  if (!dw) return null;
+  const yin5 = Object.keys(BZ_SHENG).filter(k => BZ_SHENG[k] === dw)[0];   // 印星五行
+  const lu = BZ_SHA.ganlu[day], ren = BZ_SHA.yangren[day];
+  if (!yin5 || !lu || !ren) return null;
+
+  // 印：只认天干；禄、刃：只认支
+  const ganYin = (g) => !!g && BZ_WX[g] === yin5;
+  const zhiLu = (z) => !!z && z === lu;
+  const zhiRen = (z) => !!z && z === ren;
+
+  // 原局
+  const natal = {
+    yin: [P4.y.g, P4.m.g, P4.t.g].some(ganYin),
+    lu: [P4.y.z, P4.m.z, P4.d.z, P4.t.z].some(zhiLu),
+    ren: [P4.y.z, P4.m.z, P4.d.z, P4.t.z].some(zhiRen)
+  };
+  const keys = ['yin', 'lu', 'ren'];
+  const NAME = { yin: '印', lu: '禄', ren: '刃' };
+  const n0 = keys.filter(k => natal[k]).length;
+  if (!n0) return null;
+
+  // 大运 / 流年 各自「补」了什么
+  const supp = (gz) => {
+    const r = { yin: false, lu: false, ren: false };
+    if (!gz) return r;
+    r.yin = ganYin(gz.charAt(0));
+    r.lu = zhiLu(gz.charAt(1));
+    r.ren = zhiRen(gz.charAt(1));
+    return r;
+  };
+  const DY = supp(dyGz), LN = supp(lnGz);
+  const dyAdd = keys.filter(k => !natal[k] && DY[k]);
+  const lnAdd = keys.filter(k => !natal[k] && LN[k]);
+  const dyCount = keys.filter(k => DY[k]).length;
+  const lnCount = keys.filter(k => LN[k]).length;
+
+  const natalTxt = keys.filter(k => natal[k]).map(k => NAME[k]).join('') || '无';
+  const addTxt = [].concat(
+    dyAdd.map(k => '运补' + NAME[k]),
+    lnAdd.map(k => '年补' + NAME[k])
+  ).join('、');
+
+  // ── 原局三个都有：运、年再各补一个 → 大凶
+  if (n0 === 3) {
+    if (dyCount > 0 && lnCount > 0) {
+      return { hit: true, level: '大凶', n0: n0,
+        why: '原局禄刃印俱全（' + natalTxt + '），大运与流年又各见一个 → 大凶' };
+    }
+    return null;
+  }
+  // ── 原局有两个：运或年补上缺的那一个 → 凶
+  if (n0 === 2) {
+    const miss = keys.filter(k => !natal[k])[0];
+    if (DY[miss] || LN[miss]) {
+      return { hit: true, level: '凶', n0: n0,
+        why: '原局已有' + natalTxt + '，' + (DY[miss] ? '大运补' : '流年补') + NAME[miss] + ' → 俱全' };
+    }
+    return null;
+  }
+  // ── 原局只有一个：须运补一个、年补一个，合计凑齐三个 → 凶
+  if (n0 === 1) {
+    const total = {};
+    keys.forEach(k => { total[k] = natal[k] || DY[k] || LN[k]; });
+    const all3 = keys.every(k => total[k]);
+    if (all3 && dyAdd.length && lnAdd.length) {
+      return { hit: true, level: '凶', n0: n0,
+        why: '原局仅有' + natalTxt + '，' + addTxt + ' → 三缺二补齐' };
+    }
+    return null;
+  }
+  return null;
+}
+
 function bzCalc() {
   const gender = +document.getElementById('bzSex').value;
   const mode = document.getElementById('bzMode').value;
@@ -13454,6 +14282,10 @@ function bzGJpair(a, b) {
       }
     }
   }
+  // 通用夹：十二支序列上相隔一位的两支，中间那一支即被夹出（如 酉＋亥 夹 戌）
+  const dd = (((ib - ia) % 12) + 12) % 12;
+  if (dd === 2) { const mz = BZ_ZHI12[(ia + 1) % 12]; return { type: '夹', zhi: mz, wx: BZ_ZHI_WX[mz], name: '夹' }; }
+  if (dd === 10) { const mz = BZ_ZHI12[(ib + 1) % 12]; return { type: '夹', zhi: mz, wx: BZ_ZHI_WX[mz], name: '夹' }; }
   return null;
 }
 function bzNatalGJ(P4) {
@@ -13534,20 +14366,20 @@ function bzGJtags(P4, dyGz, lnGz) {
   if (dyZ2) natal.forEach(x => {
     if (x.g !== dyG) return;
     const gj = bzGJpair(x.z, dyZ2);
-    if (!gj || present.indexOf(gj.zhi) >= 0) return;
+    if (!gj) return;
     push(res.dy, '原局·' + gj.type + gj.zhi + '（' + bzSSs(bzZhiSS(dayGan0, gj.zhi)) + '）');
   });
   // 流年 × 原局 → 流年牌下写「原局·拱X」
   if (lnZ2) natal.forEach(x => {
     if (x.g !== lnG) return;
     const gj = bzGJpair(x.z, lnZ2);
-    if (!gj || present.indexOf(gj.zhi) >= 0) return;
+    if (!gj) return;
     push(res.ln, '原局·' + gj.type + gj.zhi + '（' + bzSSs(bzZhiSS(dayGan0, gj.zhi)) + '）');
   });
   // 流年 × 大运（天干须同）→ 流年牌下写「大运·拱X」
   if (dyZ2 && lnZ2 && dyG === lnG) {
     const gj = bzGJpair(dyZ2, lnZ2);
-    if (gj && present.indexOf(gj.zhi) < 0) {
+    if (gj) {
       push(res.ln, '大运·' + gj.type + gj.zhi + '（' + bzSSs(bzZhiSS(dayGan0, gj.zhi)) + '）');
     }
   }
@@ -14804,7 +15636,52 @@ function bzRender() {
       '<span class="ss" style="' + bzSSC(bzSS(day, g)) + '">' + bzSSs(bzSS(day, g)) + '</span></div>' +
       '<div class="gr"><span class="ch" style="' + bzCZ(z) + '">' + z + '</span>' +
       '<span class="ss" style="' + bzSSC(bzZhiSS(day, z)) + '">' + bzSSs(bzZhiSS(day, z)) + '</span></div>' +
-      '<div class="yr">' + n.getYear() + '</div>' + lnSha + '</div>' +
+      (function () {
+        var hits = [];
+        try { var a1 = bzRule1(P4, dy ? dy.getGanZhi() : '', gz); if (a1) hits.push({ k: '1', lv: a1.level, why: a1.why }); } catch (e) {}
+        try { var a2 = bzRule2(P4, gz); if (a2) hits.push({ k: '2', lv: a2.level, why: a2.why }); } catch (e) {}
+        try { var a3 = bzRule3(P4, gz, dy ? dy.getGanZhi() : ''); if (a3) hits.push({ k: '3', lv: a3.level, why: a3.why }); } catch (e) {}
+        try { var a5 = bzRule5(P4, gz); if (a5) hits.push({ k: '5', lv: a5.level, why: a5.why }); } catch (e) {}
+        try { var a6 = bzRule6(P4, gz); if (a6) hits.push({ k: '6', lv: a6.level, why: a6.why }); } catch (e) {}
+        try { var a8 = bzRule8(P4, gz, dy ? dy.getGanZhi() : ''); if (a8) hits.push({ k: '8', lv: a8.level, why: a8.why }); } catch (e) {}
+        try { var a9 = bzRule9(P4, gz, dy ? dy.getGanZhi() : ''); if (a9) hits.push({ k: '9', lv: a9.level, why: a9.why }); } catch (e) {}
+        try { var a10 = bzRule10(P4, gz); if (a10) hits.push({ k: '10', lv: a10.level, why: a10.why }); } catch (e) {}
+        try { var a11 = bzRule11(P4, gz); if (a11) hits.push({ k: '11', lv: a11.level, why: a11.why }); } catch (e) {}
+        try { var a12 = bzRule12(P4, gz); if (a12) hits.push({ k: '12', lv: a12.level, why: a12.why }); } catch (e) {}
+        try { var a13 = bzRule13(P4, gz); if (a13) hits.push({ k: '13', lv: a13.level, why: a13.why }); } catch (e) {}
+        try { var a14 = bzRule14(P4, gz); if (a14) hits.push({ k: '14', lv: a14.level, why: a14.why }); } catch (e) {}
+        try { var a16 = bzRule16(P4, gz); if (a16) hits.push({ k: '16', lv: a16.level, why: a16.why }); } catch (e) {}
+        try { var a18 = bzRule18(P4, gz, dy ? dy.getGanZhi() : ''); if (a18) hits.push({ k: '18', lv: a18.level, why: a18.why }); } catch (e) {}
+        try { var a19 = bzRule19(P4, gz); if (a19) hits.push({ k: '19', lv: a19.level, why: a19.why }); } catch (e) {}
+        try { var a20 = bzRule20(P4, gz); if (a20) hits.push({ k: '20', lv: a20.level, why: a20.why }); } catch (e) {}
+        try { var a24 = bzRule24(P4, gz, dy ? dy.getGanZhi() : ''); if (a24) hits.push({ k: '24', lv: a24.level, why: a24.why }); } catch (e) {}
+        try { var a25 = bzRule25(P4, gz); if (a25) hits.push({ k: '25', lv: a25.level, why: a25.why }); } catch (e) {}
+        try { var a26 = bzRule26(P4, gz); if (a26) hits.push({ k: '26', lv: a26.level, why: a26.why }); } catch (e) {}
+        try { var a27 = bzRule27(P4, gz); if (a27) hits.push({ k: '27', lv: a27.level, why: a27.why }); } catch (e) {}
+        try { var a28 = bzRule28(P4, gz); if (a28) hits.push({ k: '28', lv: a28.level, why: a28.why }); } catch (e) {}
+        try { var a30 = bzRule30(P4, gz); if (a30) hits.push({ k: '30', lv: a30.level, why: a30.why }); } catch (e) {}
+        try { var a33 = bzRule33(P4, gz); if (a33) hits.push({ k: '33', lv: a33.level, why: a33.why }); } catch (e) {}
+        try { var a34 = bzRule34(P4, gz); if (a34) hits.push({ k: '34', lv: a34.level, why: a34.why }); } catch (e) {}
+        try { var a35 = bzRule35(P4, gz); if (a35) hits.push({ k: '35', lv: a35.level, why: a35.why }); } catch (e) {}
+        try { var a36 = bzRule36(P4, gz); if (a36) hits.push({ k: '36', lv: a36.level, why: a36.why }); } catch (e) {}
+        try { var a37 = bzRule37(P4, gz); if (a37) hits.push({ k: '37', lv: a37.level, why: a37.why }); } catch (e) {}
+        try { var a39 = bzRule39(P4, gz); if (a39) hits.push({ k: '39', lv: a39.level, why: a39.why }); } catch (e) {}
+        try { var a41 = bzRule41(P4, gz); if (a41) hits.push({ k: '41', lv: a41.level, why: a41.why }); } catch (e) {}
+        try { var a42 = bzRule42(P4, gz); if (a42) hits.push({ k: '42', lv: a42.level, why: a42.why }); } catch (e) {}
+        try { var a44 = bzRule44(P4, gz, dy ? dy.getGanZhi() : ''); if (a44) hits.push({ k: '44', lv: a44.level, why: a44.why }); } catch (e) {}
+        try { var a45 = bzRule45(P4, gz); if (a45) hits.push({ k: '45', lv: a45.level, why: a45.why }); } catch (e) {}
+        try { var a46 = bzRule46(P4, gz); if (a46) hits.push({ k: '46', lv: a46.level, why: a46.why }); } catch (e) {}
+        try { var a47 = bzRule47(P4, gz); if (a47) hits.push({ k: '47', lv: a47.level, why: a47.why }); } catch (e) {}
+        if (!hits.length) return '';
+        var bad = hits.filter(h => h.lv !== '吉');
+        var top = bad.length ? (bad.some(h => h.lv === '大凶') ? '大凶' : '凶') : '吉';
+        var cls = top === '大凶' ? ' big' : (top === '吉' ? ' ok' : '');
+        var label = top;
+        return '<i class="r1b' + cls + '" title="' +
+          hits.map(h => '第' + h.k + '条：' + h.why).join('\n') + '">' + label + '</i>';
+      })() +
+      '<div class="yr">' + n.getYear() + '</div>' +
+      lnSha + '</div>' +
       (function () {
         var tg = bzGJtags(P4, (dy ? dy.getGanZhi() : ''), gz).ln;
         return tg.map(function (x) {
@@ -14845,7 +15722,48 @@ function bzRender() {
     const dyGz2 = dy ? dy.getGanZhi() : '';
     const lnGz2 = selNode ? selNode.getGanZhi() : '';
     const hhs = bzHehuiOf(P4, dyGz2, lnGz2);
-    if (!hhs.length) HH.innerHTML = '';
+    const hits = [];
+    try { const a1 = bzRule1(P4, dyGz2, lnGz2); if (a1) hits.push({ n: 1, t: '禄刃印俱全', lv: a1.level, why: a1.why }); } catch (e) {}
+    try { const a2 = bzRule2(P4, lnGz2); if (a2) hits.push({ n: 2, t: '二禄透印·比劫流年', lv: a2.level, why: a2.why }); } catch (e) {}
+    try { const a3 = bzRule3(P4, lnGz2, dyGz2); if (a3) hits.push({ n: 3, t: a3.kind === '三合印' ? '坐禄·透比·三合印' : '坐禄·透比·六合日支', lv: a3.level, why: a3.why }); } catch (e) {}
+    try { const a5 = bzRule5(P4, lnGz2); if (a5) hits.push({ n: 5, t: '天比地冲', lv: a5.level, why: a5.why }); } catch (e) {}
+    try { const a6 = bzRule6(P4, lnGz2); if (a6) hits.push({ n: 6, t: '原局三合财·流年冲', lv: a6.level, why: a6.why }); } catch (e) {}
+    try { const a8 = bzRule8(P4, lnGz2, dyGz2); if (a8) hits.push({ n: 8, t: '天元坐杀·三合杀', lv: a8.level, why: a8.why }); } catch (e) {}
+    try { const a9 = bzRule9(P4, lnGz2, dyGz2); if (a9) hits.push({ n: 9, t: '拱日主长生', lv: a9.level, why: a9.why }); } catch (e) {}
+    try { const a10 = bzRule10(P4, lnGz2); if (a10) hits.push({ n: 10, t: '干支同合', lv: a10.level, why: a10.why }); } catch (e) {}
+    try { const a11 = bzRule11(P4, lnGz2); if (a11) hits.push({ n: 11, t: '七杀专位·杀库', lv: a11.level, why: a11.why }); } catch (e) {}
+    try { const a12 = bzRule12(P4, lnGz2); if (a12) hits.push({ n: 12, t: '双羊刃·印流年', lv: a12.level, why: a12.why }); } catch (e) {}
+    try { const a13 = bzRule13(P4, lnGz2); if (a13) hits.push({ n: 13, t: '印库·羊刃流年', lv: a13.level, why: a13.why }); } catch (e) {}
+    try { const a14 = bzRule14(P4, lnGz2); if (a14) hits.push({ n: 14, t: '财旺位·羊刃流年', lv: a14.level, why: a14.why }); } catch (e) {}
+    try { const a16 = bzRule16(P4, lnGz2); if (a16) hits.push({ n: 16, t: '杂气财官·再冲', lv: a16.level, why: a16.why }); } catch (e) {}
+    try { const a18 = bzRule18(P4, lnGz2, dyGz2); if (a18) hits.push({ n: 18, t: '三合财局', lv: a18.level, why: a18.why }); } catch (e) {}
+    try { const a19 = bzRule19(P4, lnGz2); if (a19) hits.push({ n: 19, t: '坐绝·双合', lv: a19.level, why: a19.why }); } catch (e) {}
+    try { const a20 = bzRule20(P4, lnGz2); if (a20) hits.push({ n: 20, t: '日时相刑', lv: a20.level, why: a20.why }); } catch (e) {}
+    try { const a24 = bzRule24(P4, lnGz2, dyGz2); if (a24) hits.push({ n: 24, t: '三见禄', lv: a24.level, why: a24.why }); } catch (e) {}
+    try { const a25 = bzRule25(P4, lnGz2); if (a25) hits.push({ n: 25, t: '坐绝逢绝', lv: a25.level, why: a25.why }); } catch (e) {}
+    try { const a26 = bzRule26(P4, lnGz2); if (a26) hits.push({ n: 26, t: '坐偏印逢冲', lv: a26.level, why: a26.why }); } catch (e) {}
+    try { const a27 = bzRule27(P4, lnGz2); if (a27) hits.push({ n: 27, t: a27.kind === '三合杀·杀年' ? '三合杀·杀年' : '三合杀', lv: a27.level, why: a27.why }); } catch (e) {}
+    try { const a28 = bzRule28(P4, lnGz2); if (a28) hits.push({ n: 28, t: '三合财·刃年', lv: a28.level, why: a28.why }); } catch (e) {}
+    try { const a30 = bzRule30(P4, lnGz2); if (a30) hits.push({ n: 30, t: a30.kind, lv: a30.level, why: a30.why }); } catch (e) {}
+    try { const a33 = bzRule33(P4, lnGz2); if (a33) hits.push({ n: 33, t: '双羊刃·偏财年', lv: a33.level, why: a33.why }); } catch (e) {}
+    try { const a34 = bzRule34(P4, lnGz2); if (a34) hits.push({ n: 34, t: a34.kind, lv: a34.level, why: a34.why }); } catch (e) {}
+    try { const a35 = bzRule35(P4, lnGz2); if (a35) hits.push({ n: 35, t: '合日干·刑日支', lv: a35.level, why: a35.why }); } catch (e) {}
+    try { const a36 = bzRule36(P4, lnGz2); if (a36) hits.push({ n: 36, t: '时支财库·伤官年', lv: a36.level, why: a36.why }); } catch (e) {}
+    try { const a37 = bzRule37(P4, lnGz2); if (a37) hits.push({ n: 37, t: '无根·伤官年', lv: a37.level, why: a37.why }); } catch (e) {}
+    try { const a39 = bzRule39(P4, lnGz2); if (a39) hits.push({ n: 39, t: '时支伤官·刃年', lv: a39.level, why: a39.why }); } catch (e) {}
+    try { const a41 = bzRule41(P4, lnGz2); if (a41) hits.push({ n: 41, t: '羊刃格·偏印年', lv: a41.level, why: a41.why }); } catch (e) {}
+    try { const a42 = bzRule42(P4, lnGz2); if (a42) hits.push({ n: 42, t: a42.kind, lv: a42.level, why: a42.why }); } catch (e) {}
+    try { const a44 = bzRule44(P4, lnGz2, dyGz2); if (a44) hits.push({ n: 44, t: '三会羊刃', lv: a44.level, why: a44.why }); } catch (e) {}
+    try { const a45 = bzRule45(P4, lnGz2); if (a45) hits.push({ n: 45, t: '坐财库·刃年', lv: a45.level, why: a45.why }); } catch (e) {}
+    try { const a46 = bzRule46(P4, lnGz2); if (a46) hits.push({ n: 46, t: '财库逢财库', lv: a46.level, why: a46.why }); } catch (e) {}
+    try { const a47 = bzRule47(P4, lnGz2); if (a47) hits.push({ n: 47, t: '坐偏印·比劫通根', lv: a47.level, why: a47.why }); } catch (e) {}
+    const r1h = hits.length
+      ? '<div class="t">流年断法<small>金口四十七则 · 第 ' + hits.map(h => h.n).join('、') + ' 条</small></div>' +
+        hits.map(h => '<div class="row"><b>' + h.t + '</b>　<span class="r1tag' + (h.lv === '大凶' ? ' big' : '') + '">' + h.lv + '</span></div>' +
+          '<div class="r47o">原文：' + (BZ_R47_ORIG[h.n] || '—') + '</div>' +
+          '<div class="r47w">本命：' + h.why + '</div>').join('')
+      : '';
+    if (!hhs.length) HH.innerHTML = r1h;
     else {
       let hh = '<div class="t">合会提示<small>' + (dyGz2 ? '大运 ' + dyGz2 : '') +
         (lnGz2 ? '　·　流年 ' + lnGz2 : '') + '</small></div>';
@@ -14853,7 +15771,7 @@ function bzRender() {
         hh += '<div class="row"><b>' + x.who + '</b>　' + x.desc +
           (x.ss ? '<span class="n">' + x.ss + '</span>' : '') + '</div>';
       });
-      HH.innerHTML = hh;
+      HH.innerHTML = r1h + hh;
     }
   }
 
