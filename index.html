@@ -29,9 +29,15 @@ body {
   font-family: -apple-system, "PingFang SC", sans-serif; }
 .ctl input, .ctl button, .ctl select { font-size: 13px; padding: 7px 8px; border: 1px solid #ddd; border-radius: 8px; background: #fff; color: #333; }
 .ctl button { background: #1a1a1a; color: #fff; border: none; font-weight: 600; }
-.tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; font-family: -apple-system, "PingFang SC", sans-serif; }
-.tabs button { font-size: 14px; padding: 6px 20px; border: 1px solid #e0e0e0; border-radius: 999px; background: #fff; color: #666; }
+.tabs { display: flex; flex-wrap: nowrap; justify-content: center; gap: 5px; margin-bottom: 10px; padding: 0 4px;
+  font-family: -apple-system, "PingFang SC", sans-serif; overflow-x: auto; }
+.tabs button { font-size: 13px; padding: 5px 10px; border: 1px solid #e0e0e0; border-radius: 999px; background: #fff; color: #666;
+  white-space: nowrap; flex: 0 0 auto; }
 .tabs button.on { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+@media (max-width: 430px) {
+  .tabs { gap: 4px; }
+  .tabs button { font-size: 12.5px; padding: 5px 8px; }
+}
 #tab-rili { padding: 4px 2px; }
 .cal { font-family: -apple-system, "PingFang SC", sans-serif; }
 .cal-hd { display: flex; align-items: center; gap: 6px; padding: 2px 2px 10px; }
@@ -1479,10 +1485,47 @@ body.bzshot #shotBar { display: block !important; }
 .fs-compass3 { width: 100% !important; max-width: 402px !important; }
 .fs-tabpan { width: 100% !important; max-width: 402px !important; margin-left: auto !important; margin-right: auto !important; }
 .fs-ring2 { width: 100% !important; max-width: 402px !important; margin-left: auto !important; margin-right: auto !important; }
+.sz-wrap { max-width: 560px; margin: 0 auto; padding: 4px 12px 24px; font-family: -apple-system, "PingFang SC", sans-serif; }
+.sz-hd { font-family: KaiEmbed, "Kaiti SC", Kaiti, serif; font-size: 17px; color: #3f3a4d; text-align: center; margin: 6px 0 12px; letter-spacing: 1px; }
+.sz-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.sz-row[hidden] { display: none !important; }
+.sz-item[hidden] { display: none !important; }
+.sz-row select, .sz-row input { font-size: 13px; padding: 5px 8px; border: 1px solid #e0dbe9; border-radius: 8px; background: #fff; }
+.sz-l { font-size: 12px; color: #9a90a8; }
+.sz-input { flex: 1 1 160px; min-width: 0; font-family: KaiEmbed, "Kaiti SC", serif; letter-spacing: 2px; font-size: 16px !important; }
+.sz-btn { font-size: 13px; padding: 6px 14px; border-radius: 999px; border: 1px solid #1a1a1a; background: #1a1a1a; color: #fff; cursor: pointer; }
+.sz-btn:active { opacity: .8; }
+.sz-num { margin: 14px 0 6px; text-align: center; font-family: KaiEmbed, "Kaiti SC", Kaiti, serif; font-size: 34px; letter-spacing: 6px; color: #1a1a1a; min-height: 44px; }
+.sz-num small { display: block; font-size: 11px; letter-spacing: 0; color: #9a90a8; margin-top: 4px; }
+.sz-calc { text-align: center; font-size: 11.5px; line-height: 1.8; color: #9a90a8; margin: -2px 0 8px; }
+.sz-calc b { color: #5a5268; font-weight: 600; }
+.sz-calc i { color: #b3a8c0; font-style: normal; margin: 0 4px; }
+.sz-sum { text-align: center; font-size: 12.5px; color: #6b6478; line-height: 1.8; margin-bottom: 8px; }
+.sz-sum b.g { color: #2e7d32; }
+.sz-sum b.b { color: #c0392b; }
+.sz-seq { margin-top: 6px; font-size: 13px; line-height: 1.9; color: #6b6478; }
+.sz-seq b.g { color: #2e7d32; }
+.sz-seq b.b { color: #c0392b; }
+.sz-seq .nc { color: #b3a8c0; }
+.sz-seq .arw { color: #b3a8c0; margin: 0 2px; }
+.sz-list { display: flex; flex-direction: column; gap: 6px; }
+.sz-item { border: 1px solid #ebe4f3; border-radius: 9px; padding: 8px 10px; background: #fff; }
+.sz-item .top { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.sz-item .pair { font-family: KaiEmbed, "Kaiti SC", serif; font-size: 19px; letter-spacing: 1px; min-width: 40px; }
+.sz-item .star { font-family: KaiEmbed, "Kaiti SC", serif; font-size: 15px; font-weight: 700; }
+.sz-item.good { border-color: #cfe6cf; }
+.sz-item.bad { border-color: #f0d6d3; }
+.sz-item.good .star { color: #2e7d32; }
+.sz-item.bad .star { color: #c0392b; }
+.sz-item .lv { font-size: 11px; padding: 0 6px; border-radius: 999px; border: 1px solid #e0dbe9; color: #6b6478; }
+.sz-item .lv.amp { border-color: #d9c6ef; color: #7b5ea7; background: #f7f2ff; }
+.sz-item .core { font-size: 12px; color: #6b6478; margin-top: 4px; line-height: 1.6; }
+.sz-item.none { border-style: dashed; background: #fcfbfd; color: #a89cb8; }
+.sz-note { font-size: 11px; color: #a89cb8; margin-top: 12px; line-height: 1.7; text-align: center; }
 </style>
 </head>
 <body>
-<nav class="tabs" id="tabs"><button data-tab="rili" class="on">日历</button><button data-tab="bazi">八字</button><button data-tab="liuren">大六壬</button><button data-tab="liuyao">六爻</button><button data-tab="fengshui">风水</button><button data-tab="qimen">奇门</button></nav>
+<nav class="tabs" id="tabs"><button data-tab="rili" class="on">日历</button><button data-tab="bazi">八字</button><button data-tab="liuren">六壬</button><button data-tab="liuyao">六爻</button><button data-tab="shuzi">数字</button><button data-tab="fengshui">风水</button><button data-tab="qimen">奇门</button></nav>
 <div id="tab-liuren" hidden>
 <div class="ctl">
   <select id="mode"><option value="time">时间排盘</option><option value="gz">干支排盘</option></select>
@@ -1714,6 +1757,7 @@ body.bzshot #shotBar { display: block !important; }
       <button id="lyReset" class="ly-btn" type="button">重置</button>
       <button id="lyPaipan" class="ly-btn" type="button">排盘</button>
       <button id="lyShot" class="ly-btn" type="button">截图</button>
+      <button id="lySlot" class="ly-btn" type="button">自动摇卦</button>
       <span class="tip">点爻象改阴阳　点「动／静」改动静</span>
     </div>
     <div id="lyPick" class="ly-pick"></div>
@@ -1732,7 +1776,7 @@ body.bzshot #shotBar { display: block !important; }
   </div>
 </div>
 <div id="shotBar"><button id="exitShot">退出截图</button></div>
-<footer>标准：易术源流库 · 毕法赋 / 神煞 / 课经 <span id="verTag" style="opacity:.55">v626<br><span class="mark">罗锦宇 · 私人自用 · 谢绝外传</span></footer>
+
 
 
 
@@ -12291,6 +12335,9 @@ document.getElementById('tabs').addEventListener('click', e => {
   document.getElementById('tab-fengshui').hidden = t !== 'fengshui';
   document.getElementById('tab-bazi').hidden = t !== 'bazi';
   document.getElementById('tab-qimen').hidden = t !== 'qimen';
+  const szTab = document.getElementById('tab-shuzi');
+  if (szTab) szTab.hidden = t !== 'shuzi';
+  if (t === 'shuzi') { try { szInit(); } catch (err) {} }
   if (t === 'fengshui') { try { fsRender(); } catch (err) {} }
   if (t === 'bazi') { try { bzRender(); } catch (err) {} }
   if (t === 'liuyao') { try { lyRender(); lyRecSel(); } catch (err) {} }
@@ -15143,6 +15190,46 @@ function lyToss() { let s = 0; for (let i = 0; i < 3; i++) s += Math.random() < 
 let LY_YAO = [8, 8, 8, 8, 8, 8];
 const LY_YAO_NAME = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'];
 const LY_YAO_STA = { 6: '老阴', 7: '少阳', 8: '少阴', 9: '老阳' };
+/* ===== 摇卦（老虎机）：点一次开始跳，再点「停！」定格 ===== */
+let LY_ROLLING = null;
+function lyCoin() {                     // 一枚钱：阳面 true
+  try {
+    const a = new Uint8Array(1);
+    let v; do { crypto.getRandomValues(a); v = a[0]; } while (v >= 250);
+    return (v % 2) === 1;
+  } catch (e) { return Math.random() < 0.5; }
+}
+function lyTossOne() {                  // 三钱一爻：6/7/8/9
+  let sum = 0;
+  for (let i = 0; i < 3; i++) sum += lyCoin() ? 3 : 2;
+  return sum;
+}
+function lyToss6() {
+  const a = [];
+  for (let i = 0; i < 6; i++) a.push(lyTossOne());
+  return a;
+}
+function lySlotToggle() {
+  const btn = document.getElementById('lySlot');
+  if (LY_ROLLING) {                             // 第二下：自己点停
+    clearInterval(LY_ROLLING); LY_ROLLING = null;
+    LY_YAO = lyToss6();
+    try { lyPickRender(); } catch (e) {}
+    try { lyRender(); } catch (e) {}
+    if (btn) btn.textContent = '自动摇卦';
+    return;
+  }
+  if (btn) btn.textContent = '停！';
+  LY_ROLLING = setInterval(function () {
+    LY_YAO = lyToss6();
+    try { lyPickRender(); } catch (e) {}
+  }, 70);
+}
+function lySlotBind() {
+  const b = document.getElementById('lySlot');
+  if (b && !b.dataset.bound) { b.dataset.bound = '1'; b.addEventListener('click', lySlotToggle); }
+}
+
 function lyPickRender() {
   const box = document.getElementById('lyPick');
   if (!box) return;
@@ -15356,6 +15443,7 @@ document.getElementById('lyPick').addEventListener('click', e => {
   el.addEventListener('change', lyRender);
 });
 function lySyncMode() {
+  lySlotBind();
   const gz = document.getElementById('lyMode').value === 'gz';
   document.getElementById('lyDT').hidden = gz;
   document.getElementById('lyCal').hidden = gz;
@@ -16210,6 +16298,14 @@ function bzGzRerender() {
   document.getElementById(id).addEventListener("change", bzGzRerender);
 });
 
+(function szTabHook() {
+  const nav = document.getElementById('tabs');
+  if (!nav) return;
+  nav.addEventListener('click', function (e) {
+    const b = e.target.closest('button[data-tab]');
+    if (b && b.dataset.tab === 'shuzi') { try { szInit(); } catch (e2) {} }
+  });
+})();
 document.getElementById('bzCal').addEventListener('change', () => {
   const isLunar = document.getElementById('bzCal').value === 'lunar';
   document.getElementById('bzLeap').closest('.bz-leap').hidden = !isLunar;
@@ -16261,6 +16357,205 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
 /* ================= 奇门遁甲 · 时家转盘 · 拆补法 =================
    规则依《图解奇门遁甲大全》第二/三部实例校准（阳遁二局 壬午时 / 甲申时） */
 let QM_SHOW_JJ = false, QM_SEL = 0, QM_MODE = "time";
+/* ================= 数字八星（数字能量学） ================= */
+const SZ_STAR = {
+  '13':'天医','31':'天医','86':'天医','68':'天医','94':'天医','49':'天医','72':'天医','27':'天医',
+  '91':'延年','19':'延年','87':'延年','78':'延年','43':'延年','34':'延年','26':'延年','62':'延年',
+  '14':'生气','41':'生气','67':'生气','76':'生气','93':'生气','39':'生气','28':'生气','82':'生气',
+  '11':'伏位','22':'伏位','99':'伏位','88':'伏位','77':'伏位','66':'伏位','44':'伏位','33':'伏位',
+  '12':'绝命','21':'绝命','96':'绝命','69':'绝命','84':'绝命','48':'绝命','73':'绝命','37':'绝命',
+  '18':'五鬼','81':'五鬼','97':'五鬼','79':'五鬼','63':'五鬼','36':'五鬼','24':'五鬼','42':'五鬼',
+  '16':'六煞','61':'六煞','47':'六煞','74':'六煞','83':'六煞','38':'六煞','29':'六煞','92':'六煞',
+  '17':'祸害','71':'祸害','89':'祸害','98':'祸害','64':'祸害','46':'祸害','32':'祸害','23':'祸害'
+};
+const SZ_LEVEL = {
+  '13':1,'31':1,'86':2,'68':2,'94':3,'49':3,'72':4,'27':4,
+  '91':1,'19':1,'87':2,'78':2,'43':3,'34':3,'26':4,'62':4,
+  '14':1,'41':1,'67':2,'76':2,'93':3,'39':3,'28':4,'82':4,
+  '11':1,'22':1,'99':2,'88':2,'77':3,'66':3,'44':4,'33':4,
+  '12':1,'21':1,'96':2,'69':2,'84':3,'48':3,'73':4,'37':4,
+  '18':1,'81':1,'97':2,'79':2,'63':3,'36':3,'24':4,'42':4,
+  '16':1,'61':1,'47':2,'74':2,'83':3,'38':3,'29':4,'92':4,
+  '17':1,'71':1,'89':2,'98':2,'64':3,'46':3,'32':4,'23':4
+};
+const SZ_GOOD = ['天医', '延年', '生气', '伏位'];
+const SZ_CORE = {
+  天医: '钱财、婚姻、业绩',
+  延年: '工作、事业、专业能力、阳性',
+  生气: '贵人、亲戚、朋友、同学',
+  伏位: '蓄势待发、伏吟延续、潜龙在渊',
+  绝命: '投资、开破、破财',
+  五鬼: '变动、改革、异地、国外、血光、捉摸不定',
+  六煞: '偏桃花、女人、女性化、家庭、房子、店铺、公司、时尚',
+  祸害: '口舌是非、小人、疾病、意外伤害'
+};
+
+// 取数规则（四项拼接）：
+//   ① 日的十位 + 秒的个位   ② 日的个位 + 秒的十位
+//   ③ 时的两位自相加       ④ 分的两位自相加
+// 例：3 日 19:28:11 → 0+1=1、3+1=4、1+9=10、2+8=10 → 141010
+// 取数拆解（顺次）：返回 [说明, 数值] 数组，便于核对
+// 老虎机取数：5 位，每位独立随机（优先 crypto，退化到 Math.random）
+let SZ_CUR = '00000';
+let SZ_ROLLING = null;
+
+function szRandDigit() {
+  try {
+    const a = new Uint8Array(1);
+    let v;
+    do { crypto.getRandomValues(a); v = a[0]; } while (v >= 250);   // 去偏
+    return String(v % 10);
+  } catch (e) {
+    return String(Math.floor(Math.random() * 10));
+  }
+}
+function szRand5() {
+  let out = '';
+  for (let i = 0; i < 5; i++) out += szRandDigit();
+  return out;
+}
+function szStampNow() {
+  const d = new Date(), pad = v => (v < 10 ? '0' : '') + v;
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' +
+    pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+}
+function szHmsNow() {
+  const d = new Date(), pad = v => (v < 10 ? '0' : '') + v;
+  return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+}
+// 开始/停止（同一按钮）
+function szRoll() {
+  const btn = document.getElementById('szRoll');
+  const el = document.getElementById('szNum');
+  if (SZ_ROLLING) {                       // 第二下：停
+    clearInterval(SZ_ROLLING); SZ_ROLLING = null;
+    if (btn) btn.textContent = '取数';
+    szRender(SZ_CUR, szStampNow() + '（' + szHmsNow() + '）');
+    try { const n = document.getElementById('szNum'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    return;
+  }
+  if (btn) btn.textContent = '停！';
+  const calc = document.getElementById('szCalc');
+  if (calc) calc.innerHTML = '';
+  SZ_ROLLING = setInterval(function () {
+    SZ_CUR = szRand5();
+    if (el) el.innerHTML = SZ_CUR.split('').join(' ');
+  }, 70);
+}
+function szShowNow() {                     // 初次进入给一组静止数字
+  SZ_CUR = szRand5();
+  szRender(SZ_CUR, '');
+}
+function szRenderCalc() { /* 老虎机模式不再显示推算拆解 */ }
+
+// 分段：先剔除 0/5（加强符），再逐对取星；被 0/5 隔开＝加强；伏吟令前后也加强；同位星合并
+function szSegments(digits) {
+  const kept = [], pos = [], gapAmp = [];
+  let gap = false;
+  digits.forEach(function (d, idx) {
+    if (d === '0' || d === '5') { gap = true; return; }
+    if (gap && kept.length) gapAmp[kept.length - 1] = true;
+    gap = false;
+    kept.push(d);
+    pos.push(idx);
+  });
+  const n = kept.length, out = [];
+  for (let i = 0; i + 1 < n; i++) {
+    const key = kept[i] + kept[i + 1];
+    out.push({ s: pos[i], e: pos[i + 1], ks: i, ke: i + 1, text: key, key: key,
+      amp: !!gapAmp[i], why: gapAmp[i] ? '含 0/5' : '', parts: [key] });
+  }
+  for (let k = 0; k < out.length; k++) {
+    const c = out[k];
+    if (!c.key || c.key[0] !== c.key[1]) continue;
+    if (k > 0 && out[k - 1].key[0] !== out[k - 1].key[1]) { out[k - 1].amp = true; out[k - 1].why = '邻伏吟 ' + c.key; }
+    if (k + 1 < out.length && out[k + 1].key[0] !== out[k + 1].key[1]) { out[k + 1].amp = true; out[k + 1].why = '邻伏吟 ' + c.key; }
+  }
+  const segs = [];
+  out.forEach(function (c) {
+    const star = SZ_STAR[c.key] || '';
+    const last = segs[segs.length - 1];
+    if (last && star && last.star === star) {
+      last.e = c.e; last.ke = c.ke;
+      last.text = kept.slice(last.ks, c.ke + 1).join('');
+      last.parts.push(c.text);
+      last.amp = last.amp || c.amp;
+      if (c.why && last.why.indexOf(c.why) < 0) last.why = (last.why ? last.why + '；' : '') + c.why;
+    } else {
+      segs.push({ s: c.s, e: c.e, ks: c.ks, ke: c.ke, text: c.text, key: c.key, star: star,
+        amp: c.amp, why: c.why || '', parts: [c.text] });
+    }
+  });
+  segs.forEach(function (g) {
+    g.lv = SZ_LEVEL[g.key] || 0;
+    g.good = SZ_GOOD.indexOf(g.star) >= 0;
+  });
+  return segs;
+}
+
+function szRender(str, fromTime) {
+  const numEl = document.getElementById('szNum');
+  const sumEl = document.getElementById('szSum');
+  const listEl = document.getElementById('szList');
+  if (!numEl) return;
+  const digits = (str || '').replace(/[^0-9]/g, '').split('');
+  numEl.innerHTML = digits.length
+    ? digits.join(' ') + (fromTime ? '<small>取数时刻 ' + fromTime + '</small>' : '')
+    : '';
+  if (digits.length < 2) { sumEl.innerHTML = ''; listEl.innerHTML = ''; return; }
+  const segs = szSegments(digits);
+  const g = segs.filter(x => x.star && x.good).length;
+  const b = segs.filter(x => x.star && !x.good).length;
+  const none = segs.filter(x => !x.star).length;
+  const cnt = {};
+  segs.forEach(x => { if (x.star) cnt[x.star] = (cnt[x.star] || 0) + 1; });
+  const seq = segs.map(function (x) {
+    if (!x.star) return '<span class="nc">无星</span>';
+    return '<b class="' + (x.good ? 'g' : 'b') + '">' + x.star + (x.amp ? '·强' : '') + '</b>';
+  }).join(' <span class="arw">→</span> ');
+  sumEl.innerHTML = '共 ' + segs.length + ' 段　<b class="g">吉 ' + g + '</b>　<b class="b">凶 ' + b + '</b>' +
+    (none ? '　无星 ' + none : '') +
+    '<div class="sz-seq">' + (seq || '—') + '</div>';
+  listEl.innerHTML = segs.map(function (x, idx) {
+    const pos = '第 ' + (x.s + 1) + '–' + (x.e + 1) + ' 位';
+    if (!x.star) {
+      return '<div class="sz-item none"><div class="top"><span class="pair">' + x.text + '</span>' +
+        '<span class="star">无星</span><span class="lv">含 0／5</span><span class="lv">' + pos + '</span></div></div>';
+    }
+    const tags = [];
+    if (x.amp) tags.push('<span class="lv amp">' + (x.why ? x.why : '含 0／5') + ' 加强</span>');
+    if (x.parts.length > 1) tags.push('<span class="lv amp">同星连位（' + x.parts.join('·') + '）</span>');
+    return '<div class="sz-item ' + (x.good ? 'good' : 'bad') + '">' +
+      '<div class="top"><span class="pair">' + x.text + '</span>' +
+      '<span class="star">' + x.star + '</span>' +
+      '<span class="lv">' + (x.good ? '吉' : '凶') + ' · ' + ['', '一级', '二级', '三级', '四级'][x.lv] + '</span>' +
+      '<span class="lv">' + pos + '</span>' + tags.join('') + '</div>' +
+      '<div class="core">核心：' + (SZ_CORE[x.star] || '') + (x.amp ? '（' + x.key + ' 加强' + (x.why ? '·' + x.why : '') + '）' : '') + '</div></div>';
+  }).join('');
+}
+
+function szInit() {
+  const anchor = document.getElementById('szRoll');
+  if (anchor && !anchor.dataset.bound) {
+    anchor.dataset.bound = '1';
+    const dt = document.getElementById('szDT');
+    if (dt) dt.value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    const rb = document.getElementById('szRoll');
+    if (rb) rb.addEventListener('click', szRoll);
+    const go = document.getElementById('szGo');
+    const inp = document.getElementById('szInput');
+    const run = function () { szRender((inp.value || '').slice(0, 60), ''); szRenderCalc(null); };
+    if (go) go.addEventListener('click', function () {
+      run();
+      try {
+        const el = document.getElementById('szNum');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (e) {}
+    });
+    if (inp) inp.addEventListener('input', run);
+    if (!document.getElementById('szNum').innerHTML) szShowNow();
+  }
+}
 let FS_RING_HL = '';
 let FS_CS_JU = '';          // 十二长生局：''＝按向自动；水/火/金/木＝手动指定
 let FS_CS_MODE = '';        // 来去水高亮：''＝关；lai＝论来水吉凶；qu＝论去水吉凶
@@ -16887,5 +17182,24 @@ function qmRender() {
 
 
 </script>
+<div id="tab-shuzi" hidden>
+  <div class="sz-wrap">
+    <div class="sz-hd">数字八星（数字能量学）</div>
+    <div class="sz-row" id="szTimeRow">
+      <span class="sz-l">随机取数</span>
+      <input type="datetime-local" id="szDT" class="sz-dt">
+      <button id="szRoll" type="button" class="sz-btn">取数</button>
+    </div>
+    <div class="sz-row" id="szInputRow">
+      <input id="szInput" type="text" inputmode="numeric" autocomplete="off" maxlength="60" placeholder="或自己输入数字（0–9，位数不限）" class="sz-input">
+      <button id="szGo" type="button" class="sz-btn">测算</button>
+    </div>
+    <div class="sz-num" id="szNum"></div>
+    <div class="sz-calc" id="szCalc"></div>
+    <div class="sz-sum" id="szSum"></div>
+    <div class="sz-list" id="szList"></div>
+</div>
+</div>
+<footer>标准：易术源流库 · 毕法赋 / 神煞 / 课经 <span id="verTag" style="opacity:.55">v646<br><span class="mark">罗锦宇 · 私人自用 · 谢绝外传</span></footer>
 </body>
 </html>
