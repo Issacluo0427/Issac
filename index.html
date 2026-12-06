@@ -1337,6 +1337,55 @@ body.bzshot #shotBar { display: block !important; }
 @media (max-width: 768px) { .qm-sz .col b { font-size: 14px; } .qm-meta .qm-sz { gap: 14px; } }
 /* 奇门：hidden 必须压过 display:flex */
 #tab-qimen [hidden] { display: none !important; }
+/* 奇门：整体缩小并居中 */
+#tab-qimen .qm-wrap { max-width: 360px; margin: 0 auto; padding: 2px 4px 8px; }
+/* 只缩九宫格方框本身，其余内容保持原尺寸 */
+#tab-qimen .qm-grid { max-width: 272px !important; margin: 0 auto; gap: 3px; }
+#tab-qimen .qm-cell { padding: 3px 2px 2px; min-height: 62px; gap: 0; }
+#tab-qimen .qm-cell .g { font-size: 8px; left: 2px; top: 1px; }
+#tab-qimen .qm-cell .xing { font-size: 9px; margin-top: 5px; }
+#tab-qimen .qm-cell .men { font-size: 9px; }
+#tab-qimen .qm-cell .gan, #tab-qimen .qm-cell .tg { font-size: 10px; line-height: 1.1; }
+#tab-qimen .qm-cell .tg.dg2 { font-size: 10px; }
+#tab-qimen .qm-cell .gans { gap: 2px; margin-top: 0; }
+#tab-qimen .qm-cell .none { font-size: 8.5px; }
+#tab-qimen .qm-cell .shen { font-size: 8.5px; }
+#tab-qimen .qm-extra { max-width: 100% !important; }
+#tab-qimen .qm-in { gap: 6px; }
+#tab-qimen .qm-dt { min-width: 150px; }
+
+/* 通用记录条（每个栏目） */
+.rec-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 8px;
+  font-family: -apple-system, "PingFang SC", sans-serif; }
+.rec-bar .rec-name { flex: 1 1 110px; min-width: 0; font-size: 12.5px; padding: 5px 8px;
+  border: 1px solid #e6e0ee; border-radius: 8px; background: #fff; }
+.rec-bar button { font-size: 12.5px; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid #e0dbe9; background: #fff; color: #6b6478; white-space: nowrap; }
+.rec-bar button.rec-save { background: #7b5ea7; border-color: #7b5ea7; color: #fff; }
+.rec-bar button:active { opacity: .8; }
+.rec-list { margin: 0 0 10px; font-family: -apple-system, "PingFang SC", sans-serif; }
+.rec-list .rec-h { font-size: 12px; color: #9a90a8; margin: 14px 0 6px; }
+.rec-list .rec-q { width: 100%; box-sizing: border-box; font-size: 12.5px; padding: 6px 10px; margin-bottom: 7px;
+  border: 1px solid #e6e0ee; border-radius: 999px; background: #fff; }
+.rec-list .rec-q:focus { outline: none; border-color: #b9a6d4; }
+.rec-list .rrow { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid #eee7f5;
+  border-radius: 8px; margin-bottom: 5px; background: #fcfbfd; font-size: 12.5px; cursor: pointer; }
+.rec-list .rrow:active { background: #f3eefb; }
+.rec-list .rrow.sel { background: #f3eefb; border-color: #cdb8e8; }
+.rec-list .rrow .rn { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #4a4458; }
+.rec-list .rrow .rnote { font-style: normal; color: #9a90a8; font-size: 11px; margin-left: 6px; }
+.rec-list .rrow .rt { font-size: 11px; color: #b3abbe; white-space: nowrap; }
+.rec-list .rrow .rb { font-size: 11.5px; padding: 3px 9px; border-radius: 999px; cursor: pointer;
+  border: 1px solid #e0dbe9; background: #fff; color: #6b6478; white-space: nowrap; }
+.rec-list .rrow .rb.del { color: #c0392b; border-color: #f0d6d3; }
+.rec-list .rempty { font-size: 12px; color: #b3abbe; padding: 4px 2px; }
+/* 通用截图态 */
+body.recshot #tabs, body.recshot .ctl, body.recshot .rec-bar, body.recshot .rec-list,
+body.recshot footer, body.recshot #shotBar { display: none !important; }
+body.recshot #shotBar { display: block !important; }
+body.recshot #tab-qimen .qm-in, body.recshot #tab-qimen .qm-btns,
+body.recshot #tab-fengshui .fs-row, body.recshot #tab-fengshui .fs-note,
+body.recshot #tab-shuzi .sz-row, body.recshot #tab-shuzi .sz-calc { display: none !important; }
 /* 罗盘：中心玄空九宫 + 排龙环 + 二十四山环 */
 .fs-compass { position: relative; width: 100%; max-width: 402px; aspect-ratio: 1 / 1; margin: 0 auto; }
 .fs-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -1521,6 +1570,12 @@ body.bzshot #shotBar { display: block !important; }
 .sz-item .lv.amp { border-color: #d9c6ef; color: #7b5ea7; background: #f7f2ff; }
 .sz-item .core { font-size: 12px; color: #6b6478; margin-top: 4px; line-height: 1.6; }
 .sz-item.none { border-style: dashed; background: #fcfbfd; color: #a89cb8; }
+.sz-rec { margin-top: 12px; }
+.sz-rec-h { font-size: 12px; color: #9a90a8; margin-bottom: 5px; }
+#szNote { width: 100%; box-sizing: border-box; min-height: 86px; font-size: 13px; line-height: 1.7;
+  padding: 9px 11px; border: 1px solid #e6e0ee; border-radius: 9px; background: #fcfbfd;
+  color: #444; resize: vertical; font-family: inherit; }
+#szNote:focus { outline: none; border-color: #b9a6d4; background: #fff; }
 .sz-note { font-size: 11px; color: #a89cb8; margin-top: 12px; line-height: 1.7; text-align: center; }
 </style>
 </head>
@@ -11660,6 +11715,7 @@ document.getElementById('exitShot').addEventListener('click', () => {
   document.body.classList.remove('lyresult');
   document.body.classList.remove('lysolo');
   document.body.classList.remove('bzshot');
+  document.body.classList.remove('recshot');
   const bar0 = document.getElementById('shotBar');
   if (bar0) bar0.style.display = '';
   document.body.classList.add('lypick');
@@ -13550,6 +13606,7 @@ document.getElementById('fsJian').addEventListener('click', e => {
   if (!b) return;
   FS_STATE.jian = +b.dataset.jian;
   fsRender();
+  try { fsSyncDegFromState(); } catch (e) {}
 });
 fsRender();
 
@@ -14871,14 +14928,15 @@ function bzRecSel(cur) {
   if (qi && q) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); }
 }
 function bzRecInputs() {
+  const gv = (id, alt) => {
+    const e = document.getElementById(id) || (alt ? document.getElementById(alt) : null);
+    return e ? e.value : '';
+  };
+  const gc = id => { const e = document.getElementById(id); return e ? !!e.checked : false; };
   return {
-    mode: document.getElementById('bzMode').value,
-    dt: document.getElementById('bzDT').value,
-    cal: document.getElementById('bzCal').value,
-    sex: document.getElementById('bzSex').value,
-    jishi: document.getElementById('bzJishi').checked,
-    tst: document.getElementById('bzTst').checked,
-    gz: ['bzGzN', 'bzGzY', 'bzGzR', 'bzGzS'].map(id => document.getElementById(id).value)
+    mode: gv('bzMode'), dt: gv('bzDT'), cal: gv('bzCal'), sex: gv('bzSex'),
+    jishi: gc('bzJishi'), tst: gc('bzTst'),
+    gz: [gv('bzGzNg', 'bzGzN'), gv('bzGzYg', 'bzGzY'), gv('bzGzRg', 'bzGzR'), gv('bzGzSg', 'bzGzS')]
   };
 }
 function bzRecApply(inp) {
@@ -14895,9 +14953,14 @@ function bzRecApply(inp) {
   document.getElementById('bzSex').value = inp.sex || '1';
   document.getElementById('bzJishi').checked = !!inp.jishi;
   document.getElementById('bzTst').checked = !!inp.tst;
-  if (inp.gz) ['bzGzN', 'bzGzY', 'bzGzR', 'bzGzS'].forEach((id, i) => {
-    if (inp.gz[i]) document.getElementById(id).value = inp.gz[i];
-  });
+  if (inp.gz) {
+    const pairs = [['bzGzNg', 'bzGzN'], ['bzGzYg', 'bzGzY'], ['bzGzRg', 'bzGzR'], ['bzGzSg', 'bzGzS']];
+    pairs.forEach((ids, i) => {
+      if (!inp.gz[i]) return;
+      const el = document.getElementById(ids[0]) || document.getElementById(ids[1]);
+      if (el) { el.value = inp.gz[i]; el.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
+  }
   BZ_DYI = -1; BZ_XY = false; BZ_LNY = -1; BZ_XYN = -1; BZ_LASTKEY = '';
   bzRender();
 }
@@ -14932,7 +14995,7 @@ document.getElementById('bzShot').addEventListener('click', () => {
 });
 
 document.getElementById('bzSaveBtn').addEventListener('click', () => {
-  if (!BZ_P4KEY) return;
+  if (!BZ_P4KEY) { alert('请先点「排盘」，再保存'); return; }
   const note = (document.getElementById('bzNote').value || '').trim();
   const name = (document.getElementById('bzName').value || '').trim();
   const k = name + '|' + BZ_P4KEY;
@@ -14942,6 +15005,9 @@ document.getElementById('bzSaveBtn').addEventListener('click', () => {
   if (i >= 0) list[i] = rec; else list.unshift(rec);
   bzRecSaveAll(list.slice(0, 300));
   bzRecSel(k);
+  const sb = document.getElementById('bzSaveBtn');
+  if (sb) { sb.textContent = '已存 ✓'; setTimeout(function () { sb.textContent = '存'; }, 1200); }
+  try { const box = document.getElementById('bzHist'); if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
 });
 document.getElementById('bzHist').addEventListener('click', e => {
   if (e.target.id === 'bzHistClr') {
@@ -17181,6 +17247,208 @@ function qmRender() {
 })();
 
 
+/* ================= 通用：存储 / 记录 / 截图（各栏目） ================= */
+(function () {
+  const PFX = 'yishu-rec-v1-';
+  const TABS = {
+    shuzi:    { name: '数字',   collect: collectShuzi,  apply: applyShuzi },
+    fengshui: { name: '风水',   collect: collectFs,     apply: applyFs },
+    qimen:    { name: '奇门',   collect: collectQm,     apply: applyQm }
+  };
+  function load(t) { try { return JSON.parse(localStorage.getItem(PFX + t)) || []; } catch (e) { return []; } }
+  function save(t, a) { try { localStorage.setItem(PFX + t, JSON.stringify(a)); return true; } catch (e) { return false; } }
+  function el(id) { return document.getElementById(id); }
+  function val(id) { const e = el(id); return e ? e.value : ''; }
+  function setv(id, v) { const e = el(id); if (e && v != null) { e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); } }
+  function stamp() {
+    const d = new Date(), pad = n => (n < 10 ? '0' : '') + n;
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  /* —— 各栏目采集 / 还原 —— */
+  function collectRili() { try { return { y: CAL.y, m: CAL.m, sel: CAL.sel }; } catch (e) { return {}; } }
+  function applyRili(d) { try { if (!d) return; CAL.y = d.y; CAL.m = d.m; CAL.sel = d.sel; calRender(); } catch (e) {} }
+
+  function collectLiuren() {
+    return { mode: val('mode'), shRule: val('shRule'), guiMode: val('guiMode'), dt: val('dt'), gender: val('gender'),
+             bm: val('bm'), xn: val('xn') };
+  }
+  function applyLiuren(d) {
+    if (!d) return;
+    setv('mode', d.mode); setv('shRule', d.shRule); setv('guiMode', d.guiMode);
+    if (d.dt) setv('dt', d.dt);
+    setv('gender', d.gender);
+    setTimeout(function () { if (d.bm) setv('bm', d.bm); if (d.xn) setv('xn', d.xn); try { el('go').click(); } catch (e) {} }, 60);
+  }
+
+  function collectLiuyao() {
+    let yao = null;
+    try { yao = LY_YAO.slice(); } catch (e) {}
+    return { yao: yao, dt: val('lyDT'), zhan: val('lyZhan'), sex: val('lySexSel') };
+  }
+  function applyLiuyao(d) {
+    if (!d) return;
+    try { if (d.yao && d.yao.length === 6) { LY_YAO = d.yao.slice(); lyPickRender(); lyRender(); } } catch (e) {}
+    if (d.dt) setv('lyDT', d.dt);
+    if (d.zhan != null) setv('lyZhan', d.zhan);
+  }
+
+  function collectShuzi() {
+    const n = el('szNum');
+    const digits = n ? n.innerText.split('\n')[0].replace(/[^0-9]/g, '') : '';
+    return { num: digits, input: val('szInput'), note: val('szNote') };
+  }
+  function applyShuzi(d) {
+    if (!d) return;
+    const num = d.num || d.input || '';
+    try { if (d.input) setv('szInput', d.input); } catch (e) {}
+    try { szRender(num, ''); } catch (e) {}
+    try { const nt = el('szNote'); if (nt) nt.value = d.note || ''; } catch (e) {}
+  }
+
+  function collectFs() {
+    let st = {};
+    try { st = { period: FS_STATE.period, shan: FS_STATE.shan, jian: FS_STATE.jian }; } catch (e) {}
+    return { st: st, deg: val('fsDeg'), degRef: val('fsDegRef') };
+  }
+  function applyFs(d) {
+    if (!d) return;
+    try {
+      // 度数只回填、不触发重算（避免覆盖存档的坐山/兼向）
+      const dEl = el('fsDeg');
+      if (dEl && d.deg != null && d.deg !== '') dEl.value = d.deg;
+      const rEl = el('fsDegRef');
+      if (rEl && d.degRef) rEl.value = d.degRef;
+      if (d.st) { FS_STATE.period = d.st.period; FS_STATE.shan = d.st.shan; FS_STATE.jian = d.st.jian; }
+      fsRender();
+    } catch (e) {}
+  }
+
+  function collectQm() {
+    return { mode: val('qmMode'), cal: val('qmCal'), dt: val('qmDT'), tst: el('qmTst') ? el('qmTst').checked : false,
+             prov: val('qmProv'), city: val('qmCity') };
+  }
+  function applyQm(d) {
+    if (!d) return;
+    setv('qmMode', d.mode); setv('qmCal', d.cal);
+    if (d.dt) setv('qmDT', d.dt);
+    if (el('qmTst')) el('qmTst').checked = !!d.tst;
+    setTimeout(function () {
+      if (d.prov) setv('qmProv', d.prov);
+      if (d.city) setv('qmCity', d.city);
+      try { el('qmCalcBtn').click(); } catch (e) {}
+    }, 60);
+  }
+
+  /* —— 记录界面 —— */
+  function renderList(tab, box) {
+    const rows = box.querySelector('.rec-rows');
+    if (!rows) return;
+    const all = load(tab);
+    const qEl = box.querySelector('.rec-q');
+    const q = ((qEl && qEl.value) || '').trim().toLowerCase();
+    const hit = function (r) {
+      if (!q) return true;
+      const pl = r.payload || {};
+      const hay = [r.name, r.ts, pl.note, pl.num, pl.input,
+        pl.st ? (pl.st.shan || '') + (pl.st.period || '') : '',
+        pl.mode, pl.dt].join(' ').toLowerCase();
+      return hay.indexOf(q) >= 0;
+    };
+    const shown = [];
+    all.forEach(function (r, i) { if (hit(r)) shown.push({ r: r, i: i }); });
+    if (!all.length) { rows.innerHTML = '<div class="rempty">暂无记录</div>'; return; }
+    if (!shown.length) { rows.innerHTML = '<div class="rempty">没有匹配的记录</div>'; return; }
+    rows.innerHTML = shown.map(function (o) {
+      const r = o.r, i = o.i;
+      const pl = r.payload || {};
+      const note = pl.note ? String(pl.note).replace(/\s+/g, ' ').slice(0, 22) : '';
+      return '<div class="rrow" data-i="' + i + '">' +
+        '<span class="rn">' + (r.name || '（未命名）') + (note ? '<i class="rnote">' + note + '</i>' : '') + '</span>' +
+        '<span class="rt">' + (r.ts || '') + '</span>' +
+        '<button type="button" class="rb del">删</button></div>';
+    }).join('');
+    rows.querySelectorAll('.rrow').forEach(function (row) {
+      const i = +row.dataset.i;
+      row.addEventListener('click', function (ev) {
+        if (ev.target.closest('.del')) return;          // 删不触发载入
+        const arr = load(tab);
+        if (!arr[i]) return;
+        try { TABS[tab].apply(arr[i].payload); } catch (e) {}
+        row.classList.add('sel');
+        setTimeout(function () { row.classList.remove('sel'); }, 900);
+      });
+      row.querySelector('.del').addEventListener('click', function () {
+        const arr = load(tab);
+        arr.splice(i, 1);
+        save(tab, arr);
+        renderList(tab, box);
+      });
+    });
+  }
+
+  function mount(tab) {
+    const host = document.getElementById('tab-' + tab);
+    if (!host || host.querySelector('.rec-bar')) return;
+    const bar = document.createElement('div');
+    bar.className = 'rec-bar';
+    bar.innerHTML = '<input class="rec-name" type="text" maxlength="24" placeholder="名称（可空）">' +
+      '<button type="button" class="rec-save">存</button>' +
+      '<button type="button" class="rec-shot">截图</button>' +
+      '<button type="button" class="rec-hist">记录</button>';
+    const listBox = document.createElement('div');
+    listBox.className = 'rec-list';
+    listBox.hidden = true;
+    listBox.innerHTML = '<div class="rec-h">已存记录</div>' +
+      '<input class="rec-q" type="text" placeholder="搜索名称 / 记录 / 数字…" autocomplete="off">' +
+      '<div class="rec-rows"></div>';
+    listBox.querySelector('.rec-q').addEventListener('input', function () { renderList(tab, listBox); });
+    host.insertBefore(bar, host.firstChild);   // 名称/存/截图/记录 放最上面
+    host.appendChild(listBox);                 // 存下来的盘列表 放最下面
+
+    bar.querySelector('.rec-save').addEventListener('click', function () {
+      const nm = (bar.querySelector('.rec-name').value || '').trim();
+      let payload = {};
+      try { payload = TABS[tab].collect() || {}; } catch (e) { payload = {}; }
+      const arr = load(tab);
+      arr.unshift({ name: nm || (TABS[tab].name + ' ' + stamp()), ts: stamp(), payload: payload });
+      if (arr.length > 100) arr.length = 100;
+      if (!save(tab, arr)) { alert('保存失败：浏览器存储不可用或已满'); return; }
+      const b = bar.querySelector('.rec-save');
+      b.textContent = '已存 ✓';
+      setTimeout(function () { b.textContent = '存'; }, 1200);
+      // 存完立刻显示列表并滚过去，让用户看到刚存的那一条
+      listBox.hidden = false;
+      renderList(tab, listBox);
+      try { listBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    });
+    bar.querySelector('.rec-shot').addEventListener('click', function () {
+      document.body.classList.add('recshot');
+      const e2 = document.getElementById('exitShot');
+      if (e2) { e2.textContent = '退出截图'; }
+      try { applyFit && applyFit(); } catch (e) {}
+      try { const sb = document.getElementById('shotBar'); if (sb) sb.style.display = 'block'; } catch (e) {}
+    });
+    bar.querySelector('.rec-hist').addEventListener('click', function () {
+      listBox.hidden = !listBox.hidden;
+      if (!listBox.hidden) {
+        renderList(tab, listBox);
+        try { listBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      }
+    });
+  }
+
+  function boot() {
+    Object.keys(TABS).forEach(function (t) {
+      try { mount(t); } catch (e) {}
+    });
+    // 六爻/八字已有自己的存·记录，通用条仍保留（互不干扰）
+  }
+  try { window.__RECMOD = { TABS: TABS, load: load, save: save, renderList: renderList }; } catch (e) {}
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else setTimeout(boot, 200);
+})();
+
 </script>
 <div id="tab-shuzi" hidden>
   <div class="sz-wrap">
@@ -17198,8 +17466,12 @@ function qmRender() {
     <div class="sz-calc" id="szCalc"></div>
     <div class="sz-sum" id="szSum"></div>
     <div class="sz-list" id="szList"></div>
+    <div class="sz-rec">
+      <div class="sz-rec-h">记录</div>
+      <textarea id="szNote" placeholder="断语、分析、验案…（点上方「存」一并保存）"></textarea>
+    </div>
 </div>
 </div>
-<footer>标准：易术源流库 · 毕法赋 / 神煞 / 课经 <span id="verTag" style="opacity:.55">v646<br><span class="mark">罗锦宇 · 私人自用 · 谢绝外传</span></footer>
+<footer>标准：易术源流库 · 毕法赋 / 神煞 / 课经 <span id="verTag" style="opacity:.55">v667<br><span class="mark">罗锦宇 · 私人自用 · 谢绝外传</span></footer>
 </body>
 </html>
