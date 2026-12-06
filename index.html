@@ -182,6 +182,19 @@ body {
 #fit.on { background: #3a5fcd; }
 .divider { border: none; border-top: 1px solid #e0e0e0; margin: 16px 0; }
 .div2 { border: none; border-top: 1px solid #eee; margin: 8px 0 2px; }
+/* 数据备份条 */
+.bk-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+  margin: 18px auto 6px; padding: 9px 10px; max-width: 420px;
+  border: 1px dashed #e0d9ea; border-radius: 10px; background: #fcfbfd;
+  font-family: -apple-system, "PingFang SC", sans-serif; }
+.bk-bar .bk-t { flex: 1 1 130px; font-size: 11.5px; color: #9a90a8; text-align: center; }
+.bk-bar .bk-t.warn { color: #b0703a; }
+.bk-btn { font-size: 12.5px; padding: 5px 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid #e0dbe9; background: #fff; color: #6b6478; white-space: nowrap; }
+.bk-btn.main { background: #7b5ea7; border-color: #7b5ea7; color: #fff; }
+.bk-btn:active { opacity: .82; }
+body.recshot .bk-bar { display: none !important; }
+
 /* 截图模式 */
 #shotBar { display: none; position: fixed; top: 10px; right: 10px; z-index: 99;
   font-family: -apple-system, "PingFang SC", sans-serif; }
@@ -17449,6 +17462,176 @@ function qmRender() {
   else setTimeout(boot, 200);
 })();
 
+/* ================= 数据备份：快速备份 / 导入恢复 ================= */
+(function () {
+  const FIXED = '六壬记录备份.json';
+  const TSKEY = 'yishu-bk-ts';
+  const PREV = 'yishu-bk-pre-restore';
+  const REC_PREFIXES = ['yishu-rec-v1-'];
+
+  function isDataKey(k) {
+    if (!k) return false;
+    if (REC_PREFIXES.some(p => k.indexOf(p) === 0)) return true;
+    return ['bazi-records-v1', 'liuyao-records-v1', 'liuren-paipan-v1'].indexOf(k) >= 0;
+  }
+  function collect() {
+    const d = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (isDataKey(k)) d[k] = localStorage.getItem(k);
+    }
+    return d;
+  }
+  function countMap(data) {
+    const c = {};
+    Object.keys(data || {}).forEach(function (k) {
+      let n = 0;
+      try { const v = JSON.parse(data[k]); n = Array.isArray(v) ? v.length : 1; } catch (e) { n = 0; }
+      c[k] = n;
+    });
+    return c;
+  }
+  function labelOf(k) {
+    const M = {
+      'bazi-records-v1': '八字', 'liuyao-records-v1': '六爻', 'liuren-paipan-v1': '六壬',
+      'yishu-rec-v1-shuzi': '数字', 'yishu-rec-v1-fengshui': '风水', 'yishu-rec-v1-qimen': '奇门',
+      'yishu-rec-v1-liuyao': '六爻（旧）', 'yishu-rec-v1-rili': '日历（旧）', 'yishu-rec-v1-liuren': '六壬（旧）'
+    };
+    return M[k] || k;
+  }
+  function stamp(d) {
+    const p2 = x => (x < 10 ? '0' : '') + x;
+    return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+  }
+  function ver() {
+    const e = document.getElementById('verTag');
+    const m = e ? /v\d+/.exec(e.textContent) : null;
+    return m ? m[0] : '';
+  }
+  function setWhen(txt, warn) {
+    const e = document.getElementById('bkWhen');
+    if (!e) return;
+    e.textContent = txt;
+    e.classList.toggle('warn', !!warn);
+  }
+  function refreshWhen() {
+    const ts = +(localStorage.getItem(TSKEY) || 0);
+    if (!ts) { setWhen('尚未备份', true); return; }
+    const days = Math.floor((Date.now() - ts) / 86400000);
+    const d = new Date(ts);
+    if (days >= 7) setWhen('上次备份 ' + stamp(d) + '（已 ' + days + ' 天，建议再备一次）', true);
+    else setWhen('上次备份 ' + stamp(d) + (days > 0 ? '（' + days + ' 天前）' : '（今天）'), false);
+  }
+
+  function download(txt) {
+    const blob = new Blob([txt], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = FIXED;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  }
+
+  function doBackup() {
+    const data = collect();
+    const payload = { app: '六壬排盘', ver: ver(), ts: Date.now(), data: data };
+    const txt = JSON.stringify(payload, null, 1);
+    const counts = countMap(data);
+    const summary = Object.keys(counts).map(k => labelOf(k) + ' ' + counts[k] + ' 条').join('、') || '（暂无记录）';
+    if (!confirm('将导出：\n' + summary + '\n\n文件名固定为「' + FIXED + '」\n保存在「文件」里时如提示同名，请点「替换」，这样永远不会堆积。\n\n继续？')) return;
+
+    // 优先走 iOS 分享面板（可以选择「替换」同名文件）
+    try {
+      const file = new File([txt], FIXED, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: '六壬排盘备份' })
+          .then(function () { done(); })
+          .catch(function () { download(txt); done(); });
+        return;
+      }
+    } catch (e) {}
+    download(txt);
+    done();
+
+    function done() {
+      localStorage.setItem(TSKEY, String(Date.now()));
+      refreshWhen();
+      const b = document.getElementById('bkNow');
+      if (b) { b.textContent = '已备份 ✓'; setTimeout(function () { b.textContent = '快速备份'; }, 1400); }
+    }
+  }
+
+  function doRestore(file) {
+    const fr = new FileReader();
+    fr.onload = function () {
+      let obj = null;
+      try { obj = JSON.parse(String(fr.result)); } catch (e) { alert('这不是有效的备份文件'); return; }
+      const data = obj && obj.data ? obj.data : null;
+      if (!data) { alert('备份文件格式不对（缺少 data 字段）'); return; }
+      const counts = countMap(data);
+      const summary = Object.keys(counts).map(k => labelOf(k) + ' ' + counts[k] + ' 条').join('\n') || '（没有任何记录）';
+      const when = obj.ts ? stamp(new Date(obj.ts)) : '未知时间';
+      if (!confirm('备份时间：' + when + '\n版本：' + (obj.ver || '?') + '\n\n包含：\n' + summary +
+        '\n\n导入会「覆盖」当前这些栏目的记录（导入前会自动留一份底，可撤回）。\n继续？')) return;
+      // 留底
+      try { localStorage.setItem(PREV, JSON.stringify({ ts: Date.now(), data: collect() })); } catch (e) {}
+      let n = 0;
+      Object.keys(data).forEach(function (k) {
+        if (!isDataKey(k)) return;
+        try { localStorage.setItem(k, data[k]); n++; } catch (e) {}
+      });
+      alert('已恢复 ' + n + ' 组数据，页面将刷新。');
+      location.reload();
+    };
+    fr.readAsText(file);
+  }
+
+  function boot() {
+    // 只放日历页一个备份条
+    try {
+      const rili = document.getElementById('tab-rili');
+      const bar = document.getElementById('bkBar');
+      if (rili && bar && bar.parentElement !== rili) rili.appendChild(bar);
+    } catch (e) {}
+    const now = document.getElementById('bkNow');
+    const inp = document.getElementById('bkIn');
+    const file = document.getElementById('bkFile');
+    if (!now || now.dataset.bound) return;
+    now.dataset.bound = '1';
+    now.addEventListener('click', doBackup);
+    if (inp) inp.addEventListener('click', function () { if (file) file.click(); });
+    if (file) file.addEventListener('change', function () {
+      if (file.files && file.files[0]) doRestore(file.files[0]);
+      file.value = '';
+    });
+    refreshWhen();
+    // 误清检测
+    try {
+      const prev = localStorage.getItem(PREV);
+      if (prev) {
+        const cur = collect();
+        const curN = Object.keys(cur).reduce((a, k) => a + (countMap({ [k]: cur[k] })[k] || 0), 0);
+        const prevObj = JSON.parse(prev);
+        const prevN = Object.keys(prevObj.data || {}).reduce((a, k) => a + (countMap({ [k]: prevObj.data[k] })[k] || 0), 0);
+        if (curN === 0 && prevN > 0) {
+          setTimeout(function () {
+            if (confirm('检测到当前没有任何记录，但导入恢复时留下了 ' + prevN + ' 条旧数据。\n要不要现在恢复？')) {
+              Object.keys(prevObj.data || {}).forEach(function (k) { try { localStorage.setItem(k, prevObj.data[k]); } catch (e) {} });
+              location.reload();
+            }
+          }, 800);
+        }
+      }
+    } catch (e) {}
+    // 每次打开刷新提醒
+    setInterval(refreshWhen, 60000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else setTimeout(boot, 300);
+  try { window.__BK = { collect: collect, countMap: countMap, FIXED: FIXED }; } catch (e) {}
+})();
+
 </script>
 <div id="tab-shuzi" hidden>
   <div class="sz-wrap">
@@ -17472,6 +17655,12 @@ function qmRender() {
     </div>
 </div>
 </div>
-<footer>标准：易术源流库 · 毕法赋 / 神煞 / 课经 <span id="verTag" style="opacity:.55">v667<br><span class="mark">罗锦宇 · 私人自用 · 谢绝外传</span></footer>
+<div class="bk-bar" id="bkBar">
+  <span class="bk-t" id="bkWhen">尚未备份</span>
+  <button class="bk-btn main" id="bkNow" type="button">快速备份</button>
+  <button class="bk-btn" id="bkIn" type="button">导入恢复</button>
+  <input type="file" id="bkFile" accept=".json,application/json" hidden>
+</div>
+<footer>标准：易术源流库 · 毕法赋 / 神煞 / 课经 <span id="verTag" style="opacity:.55">v670<br><span class="mark">罗锦宇 · 私人自用 · 谢绝外传</span></footer>
 </body>
 </html>
