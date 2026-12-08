@@ -10663,7 +10663,13 @@ function qiKe(dayGanIdx, dayZhiIdx, jiangIdx, hourIdx, sheHaiRule = 'meng') {
   if (haoshi.length || danshe.length) {
     const cand = haoshi.length ? haoshi : danshe;
     const keti = haoshi.length ? '遥克·蒿矢' : '遥克·弹射';
-    const chu = (cand.length === 1) ? ushang[cand[0]] : sheHai(cand, dayGanIdx, xiaZhi, ushang, sheHaiRule);
+    // 多个遥克先「比用」：取与日干同阴阳者；仍不唯一再涉害
+    let target = cand;
+    if (cand.length > 1) {
+      const bi = cand.filter(i => isYang(ushang[i]) === isYang(dayGanIdx));
+      if (bi.length) target = bi;
+    }
+    const chu = (target.length === 1) ? ushang[target[0]] : sheHai(target, dayGanIdx, xiaZhi, ushang, sheHaiRule);
     return { sanchuan: [chu, up(chu), up(up(chu))], keti };
   }
 
