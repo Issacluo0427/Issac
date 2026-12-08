@@ -201,6 +201,16 @@ body.recshot .bk-bar { display: none !important; }
 #exitShot { font-size: 12px; padding: 6px 10px; border-radius: 8px; border: 1px solid #ddd; background: #fff; color: #666; opacity: .7; }
 body.shot .ctl, body.shot #timeInputs, body.shot #hist, body.shot footer, body.shot #shotBar { display: none !important; }
 body.shot #shotBar { display: block !important; }
+/* 六壬截图态：藏掉「记录」框与历史，只留盘面 */
+body.shot #lyRec, body.shot #lyHist, body.shot #tab-liuren #hist { display: none !important; }
+/* 导出用：只留盘面（隐藏导航/输入/记录/历史/页脚） */
+body.export #tabs, body.export .ctl, body.export #timeInputs,
+body.export #hist, body.export #shotBar, body.export footer,
+body.export .bk-bar, body.export .rec-bar, body.export .rec-list { display: none !important; }
+body.export #main { padding-top: 4px; }
+body.export #main textarea, body.export #main .rec, body.export #main .note { display: none !important; }
+/* 导出用：居中收窄，避免大屏空白过多 */
+body.shot .sheet, body.shot #tab-liuren .pan-wrap { max-width: 960px; margin: 0 auto; }
 /* 六爻：选择态只显示起卦区；结果态仅把起卦区换成盘面；截图态再隐去外围 */
 body.lypick #lyTime, body.lypick #lyBody, body.lypick #lyText,
 body.lypick #lyFull { display: none !important; }
@@ -10561,7 +10571,8 @@ const JI = new Set([1, 4, 7, 10]);     // 丑辰未戌
 const ZIXING = new Set([4, 6, 9, 11]); // 辰午酉亥自刑
 
 // 三合生支（别责柔日用）
-const SANHE_SHENG = { 0: 8, 8: 8, 4: 8, 2: 2, 6: 2, 10: 2, 5: 5, 9: 5, 1: 5, 11: 11, 3: 11, 7: 11 };
+// 取该支三合局中「生我」之神：申子辰(水)→申、寅午戌(火)→寅、巳酉丑(金)→丑、亥卯未(木)→亥
+const SANHE_SHENG = { 0: 8, 8: 8, 4: 8, 2: 2, 6: 2, 10: 2, 5: 1, 9: 1, 1: 1, 11: 11, 3: 11, 7: 11 };
 
 const isBaZhuan = (g, z) => GAN_JI[g] === z;
 
@@ -17661,6 +17672,6 @@ function qmRender() {
   <button class="bk-btn" id="bkIn" type="button">导入恢复</button>
   <input type="file" id="bkFile" accept=".json,application/json" hidden>
 </div>
-<footer>标准：易术源流库 · 毕法赋 / 神煞 / 课经 <span id="verTag" style="opacity:.55">v670<br><span class="mark">罗锦宇 · 私人自用 · 谢绝外传</span></footer>
+<footer>标准：易术源流库 · 毕法赋 / 神煞 / 课经 <span id="verTag" style="opacity:.55">v673<br><span class="mark">罗锦宇 · 私人自用 · 谢绝外传</span></footer>
 </body>
 </html>
